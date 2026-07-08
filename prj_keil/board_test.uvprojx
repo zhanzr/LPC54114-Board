@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define>CPU_LPC54114J256BD64_cm4, USB_STACK_BM</Define>
               <Undefine></Undefine>
-              <IncludePath>..\app;..\bsp;..\csp;..\fatfs\fatfs_0.11a\src;..\usbd\usb_1.2.0\include;..\usbd\usb_1.2.0\device;..\usbd\usb_1.2.0\osa;..\usbd\usb_1.2.0\usr_class;..\User</IncludePath>
+              <IncludePath>..\app;..\bsp;..\csp;..\fatfs\fatfs_0.11a\src;..\usbd\usb_1.2.0\include;..\usbd\usb_1.2.0\device;..\usbd\usb_1.2.0\osa;..\usbd\usb_1.2.0\usr_class;..\User;..\coremark_1_0_1;..\coremark_1_0_1\lpc54114_cm4</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -907,16 +907,6 @@
               <FileType>1</FileType>
               <FilePath>..\User\utils.c</FilePath>
             </File>
-            <File>
-              <FileName>dhry_2.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\User\dhry_2.c</FilePath>
-            </File>
-            <File>
-              <FileName>dhry_1.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\User\dhry_1.c</FilePath>
-            </File>
           </Files>
         </Group>
         <Group>
@@ -941,6 +931,46 @@
               <FileName>README.md</FileName>
               <FileType>5</FileType>
               <FilePath>..\README.md</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>coremark_1_0_1</GroupName>
+          <Files>
+            <File>
+              <FileName>core_list_join.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\coremark_1_0_1\core_list_join.c</FilePath>
+            </File>
+            <File>
+              <FileName>core_main.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\coremark_1_0_1\core_main.c</FilePath>
+            </File>
+            <File>
+              <FileName>core_matrix.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\coremark_1_0_1\core_matrix.c</FilePath>
+            </File>
+            <File>
+              <FileName>core_state.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\coremark_1_0_1\core_state.c</FilePath>
+            </File>
+            <File>
+              <FileName>core_util.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\coremark_1_0_1\core_util.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>coremark_port</GroupName>
+          <Files>
+            <File>
+              <FileName>core_portme.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\coremark_1_0_1\lpc54114_cm4\core_portme.c</FilePath>
             </File>
           </Files>
         </Group>

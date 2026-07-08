@@ -25,7 +25,7 @@
 
 #include "utils.h"
 #include "custom_def.h"
-#include "dhry.h"
+#include "core_portme.h"
 /*******************************************************************************
  * Definitions
  ******************************************************************************/
@@ -39,14 +39,56 @@ static FATFS g_fileSystem; /* File system object */
 const TCHAR driverNumberBuffer[3U] = {SDSPIDISK + '0', ':', '/'};
 
 extern void *__Vectors;
-extern void Proc_5 (void);
+
+extern void portable_init(core_portable *p, int *argc, char *argv[]);
+extern void portable_fini(core_portable *p);
+
+void user_loop(void) {
+	char ch;
+	uint16_t wADCValue = 0;
+
+	led_toggle(0);
+	led_toggle(1);
+	led_toggle(2);
+
+	led_toggle(4);
+	led_toggle(5);
+	led_toggle(6);
+
+	// ADC test schedule
+	wADCValue = adc_read(ADC_CHANNEL_NUM);
+
+	uint8_t ret = pct2075_i2c_read((float *)&fPCTValue);
+	if(fPCTValue>=0)
+	{
+		PRINTF("Temperature: +%d.%d.\r", (int)(fPCTValue*100)/100, (int)(fPCTValue*100)%100);
+	}
+	else
+	{
+		PRINTF("Temperature: -%d.%d.\r", (int)((0-fPCTValue)*100)/100, (int)((0-fPCTValue)*100)%100);
+	}
+
+	printf("adcv:%u\r", wADCValue);
+	printf("CC: %s\n", COMPILER_NAME);		
+	printf("%u Hz, %08X, CM:%d, FPU_USED:%d\n",
+		SystemCoreClock, SCB->CPUID,
+		__CORTEX_M, __FPU_USED);
+	printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(__Vectors), (uint32_t)(&portable_init), (uint32_t)(portable_fini), (uint32_t)(SysTick_Config));		
+
+	HAL_Delay(60 * configTICK_RATE_HZ);
+		
+	usbdmsc_proc();
+	__WFI();	
+}
+
 /*******************************************************************************
  * Code
  ******************************************************************************/
 /*!
  * @brief Main function
  */
-int main(void)
+int original_main(void)
+//int main(void)
 {
 	char ch;
 	uint16_t wADCValue = 0;
@@ -77,7 +119,7 @@ int main(void)
 	printf("%u Hz, %08X, CM:%d, FPU_USED:%d\n",
 		SystemCoreClock, SCB->CPUID,
 		__CORTEX_M, __FPU_USED);
-	printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(__Vectors), (uint32_t)(&Proc_5), (uint32_t)(main), (uint32_t)(SysTick_Config));		
+	printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(__Vectors), (uint32_t)(&portable_init), (uint32_t)(portable_fini), (uint32_t)(SysTick_Config));		
 
 	led_init();
 	key_init();
@@ -113,40 +155,7 @@ int main(void)
 //		led_on(6);
 //	}
 
-	  dhry_main(SystemCoreClock);
-
-	while (1) {				
-		led_toggle(0);
-		led_toggle(1);
-		led_toggle(2);
-		
-		led_toggle(4);
-		led_toggle(5);
-		led_toggle(6);
-		
-// ADC test schedule
-		wADCValue = adc_read(ADC_CHANNEL_NUM);
-
-		ret = pct2075_i2c_read((float *)&fPCTValue);
-		if(fPCTValue>=0)
-		{
-			PRINTF("Temperature: +%d.%d.\r", (int)(fPCTValue*100)/100, (int)(fPCTValue*100)%100);
-		}
-		else
-		{
-			PRINTF("Temperature: -%d.%d.\r", (int)((0-fPCTValue)*100)/100, (int)((0-fPCTValue)*100)%100);
-		}
-		
-		printf("adcv:%u\r", wADCValue);
-		printf("CC: %s\n", COMPILER_NAME);		
-		printf("%u Hz, %08X, CM:%d, FPU_USED:%d\n",
-			SystemCoreClock, SCB->CPUID,
-			__CORTEX_M, __FPU_USED);
-		printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(__Vectors), (uint32_t)(&Proc_5), (uint32_t)(main), (uint32_t)(SysTick_Config));		
-
-		HAL_Delay(60 * 1000);
-		
-		usbdmsc_proc();
-		__WFI();
+	while (0) {				
+		user_loop();
 	}
 }
