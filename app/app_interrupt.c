@@ -14,12 +14,6 @@ volatile uint32_t dwLedTime  = 1000;
 void SysTick_Handler(void)
 {
 	g_ticks++;
-	dwLedTicks++;
-	if(dwLedTicks >= dwLedTime)
-  {
-		dwLedTicks = 0;
-		led_toggle(0);
-  }
 }
 
 /*

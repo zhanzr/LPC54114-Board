@@ -88,7 +88,7 @@ int main(void)
 	CLOCK_AttachClk(BOARD_DEBUG_UART_CLK_ATTACH);
 
 	BOARD_InitPins();
-	BOARD_BootClockHSRUN();
+	BOARD_BootClockHSRUN(96000000);
 //	BOARD_BootClockRUN();
 	BOARD_InitDebugConsole();
 	
@@ -114,14 +114,7 @@ int main(void)
 	adc_init();
 	dmic_init();
 	ret = spiflash_init();
-	if(ret == 1)
-	{
-		led_on(5);
-	}
-	else
-	{
-		led_off(5);
-	}
+	printf("spiflash init: %u\n", ret);
 	
 	pct2075_i2c_init();
 	wm8904_i2s_init();
@@ -151,41 +144,36 @@ int main(void)
 //	}
 
 	
-	while (1)
-	{
+	while (1) {				
+		led_toggle(0);
+		led_toggle(1);
+		led_toggle(2);
+		
+		led_toggle(4);
+		led_toggle(5);
+		led_toggle(6);
+		
 // ADC test schedule
 		wADCValue = adc_read(ADC_CHANNEL_NUM);
-		if(wADCValue != 0xFFFF)
-		{
-			dwLedTime = (wADCValue*2000)/0xFFFF; // ajust the led blinky freqency
-		}
-// Button test schedule		
-		if( (key_value(0) == 0) || (key_value(1) == 0) || (key_value(2) == 0) || (key_value(3) == 0) )
-		{
-			led_on(2);
-		}
-		else
-		{
-			led_off(2);
-		}
+
 		ret = pct2075_i2c_read((float *)&fPCTValue);
-		if(ret == 1)
+		if(fPCTValue>=0)
 		{
-			led_on(4);
+			PRINTF("Temperature: +%d.%d.\r", (int)(fPCTValue*100)/100, (int)(fPCTValue*100)%100);
 		}
 		else
 		{
-			led_off(4);
+			PRINTF("Temperature: -%d.%d.\r", (int)((0-fPCTValue)*100)/100, (int)((0-fPCTValue)*100)%100);
 		}
 		
-		printf("Temp:%.2f\r", fPCTValue);
+		printf("adcv:%u\r", wADCValue);
 		printf("CC: %s\n", COMPILER_NAME);		
 		printf("%u Hz, %08X, CM:%d, FPU_USED:%d\n",
 			SystemCoreClock, SCB->CPUID,
 			__CORTEX_M, __FPU_USED);
 		printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(__Vectors), (uint32_t)(&Reset_Handler), (uint32_t)(main), (uint32_t)(SysTick_Config));		
 
-		HAL_Delay(4000);
+		HAL_Delay(10000);
 		
 		usbdmsc_proc();
 		__WFI();

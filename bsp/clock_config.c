@@ -67,14 +67,14 @@ void BOARD_BootClockRUN(void)
     CLOCK_AttachClk(kFRO_HF_to_MAIN_CLK);        /*!< Switch main clock to 48MHz */
 }
 
-void BOARD_BootClockHSRUN(void)
+void BOARD_BootClockHSRUN(uint32_t freq)
 {
     POWER_DisablePD(kPDRUNCFG_PD_FRO_EN); /*!< Ensure FRO is on so that we can switch to its 12MHz mode temporarily*/
     CLOCK_AttachClk(
         kFRO12M_to_MAIN_CLK);          /*!< Switch to 12MHz first to ensure we can change voltage without accidentally
                                        being below the voltage for current speed */
-    POWER_SetVoltageForFreq(96000000); /*!< Set voltage for core */
-    CLOCK_SetFLASHAccessCyclesForFreq(96000000); /*!< Set FLASH waitstates for core */
-    CLOCK_SetupFROClocking(96000000);            /*!< Setup CPU to run off FRO 96MHz output*/
+    POWER_SetVoltageForFreq(freq); /*!< Set voltage for core */
+    CLOCK_SetFLASHAccessCyclesForFreq(freq); /*!< Set FLASH waitstates for core */
+    CLOCK_SetupFROClocking(freq);            /*!< Setup CPU to run off FRO 96MHz output*/
     CLOCK_AttachClk(kFRO_HF_to_MAIN_CLK);        /*!< Switch main clock to 96MHz */
 }

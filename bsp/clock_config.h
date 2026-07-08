@@ -43,9 +43,11 @@
 extern "C" {
 #endif /* __cplusplus*/
 
+#include <stdint.h>
+
 void BOARD_BootClockVLPR(void);
 void BOARD_BootClockRUN(void);
-void BOARD_BootClockHSRUN(void);
+void BOARD_BootClockHSRUN(uint32_t freq);
 
 #if defined(__cplusplus)
 }

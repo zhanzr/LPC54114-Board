@@ -53,54 +53,82 @@ void __assert_func(const char *file, int line, const char *func, const char *fai
 #endif /* (defined(__CC_ARM)) ||  (defined (__ICCARM__)) */
 #endif /* NDEBUG */
 
+#include <stdint.h>
+
+// 假设这些类型已在其他地方定义
+// typedef int IRQn_Type;
+
 void InstallIRQHandler(IRQn_Type irq, uint32_t irqHandler)
 {
-/* Addresses for VECTOR_TABLE and VECTOR_RAM come from the linker file */
-#if defined(__CC_ARM)
-    extern uint32_t Image$$VECTOR_ROM$$Base[];
-    extern uint32_t Image$$VECTOR_RAM$$Base[];
-    extern uint32_t Image$$RW_m_data$$Base[];
+#if defined(USE_RAM_VECT_TAB)
+    // ============================================================
+    // 1. 正常情况：RAM向量表已启用
+    // ============================================================
 
-#define __VECTOR_TABLE Image$$VECTOR_ROM$$Base
-#define __VECTOR_RAM Image$$VECTOR_RAM$$Base
-#define __RAM_VECTOR_TABLE_SIZE (((uint32_t)Image$$RW_m_data$$Base - (uint32_t)Image$$VECTOR_RAM$$Base))
-#elif defined(__ICCARM__)
-    extern uint32_t __RAM_VECTOR_TABLE_SIZE[];
-    extern uint32_t __VECTOR_TABLE[];
-    extern uint32_t __VECTOR_RAM[];
-#elif defined(__GNUC__)
-//    extern uint32_t __VECTOR_TABLE[];
-//    extern uint32_t __VECTOR_RAM[];
-//    extern uint32_t __RAM_VECTOR_TABLE_SIZE_BYTES[];
-//    uint32_t __RAM_VECTOR_TABLE_SIZE = (uint32_t)(__RAM_VECTOR_TABLE_SIZE_BYTES);
-	
-	extern uint32_t Image$$VECTOR_ROM$$Base[];
-	extern uint32_t Image$$VECTOR_RAM$$Base[];
-	extern uint32_t Image$$RW_m_data$$Base[];
+    // --- 外部符号声明（根据你的编译器选择）---
+    #if defined(__CC_ARM) || defined(__ARMCC_VERSION)
+        // ARM Compiler 5/6
+        extern uint32_t Image$$VECTOR_ROM$$Base[];
+        extern uint32_t Image$$VECTOR_RAM$$Base[];
+        extern uint32_t Image$$RW_IRAM1$$Base[];  // 使用你Scatter中的RW_IRAM1区域
 
-#define __VECTOR_TABLE Image$$VECTOR_ROM$$Base
-#define __VECTOR_RAM Image$$VECTOR_RAM$$Base
-#define __RAM_VECTOR_TABLE_SIZE (((uint32_t)Image$$RW_m_data$$Base - (uint32_t)Image$$VECTOR_RAM$$Base))
-#endif /* defined(__CC_ARM) */
+        #define __VECTOR_TABLE Image$$VECTOR_ROM$$Base
+        #define __VECTOR_RAM Image$$VECTOR_RAM$$Base
+        #define __RAM_VECTOR_TABLE_SIZE (((uint32_t)Image$$RW_IRAM1$$Base - (uint32_t)Image$$VECTOR_RAM$$Base))
+    #elif defined(__ICCARM__)
+        // IAR 编译器
+        extern uint32_t __RAM_VECTOR_TABLE_SIZE[];
+        extern uint32_t __VECTOR_TABLE[];
+        extern uint32_t __VECTOR_RAM[];
+        #define __RAM_VECTOR_TABLE_SIZE ((uint32_t)__RAM_VECTOR_TABLE_SIZE)
+    #elif defined(__GNUC__) || defined(__clang__)
+        // GCC / ARMCLANG
+        extern uint32_t Image$$VECTOR_ROM$$Base[];
+        extern uint32_t Image$$VECTOR_RAM$$Base[];
+        extern uint32_t Image$$RW_IRAM1$$Base[];
+
+        #define __VECTOR_TABLE Image$$VECTOR_ROM$$Base
+        #define __VECTOR_RAM Image$$VECTOR_RAM$$Base
+        #define __RAM_VECTOR_TABLE_SIZE (((uint32_t)Image$$RW_IRAM1$$Base - (uint32_t)Image$$VECTOR_RAM$$Base))
+    #else
+        #error "Unsupported compiler"
+    #endif
+
+    // --- 核心功能实现 ---
     uint32_t n;
 
     __disable_irq();
+
     if (SCB->VTOR != (uint32_t)__VECTOR_RAM)
     {
-        /* Copy the vector table from ROM to RAM */
+        // 将向量表从 ROM 复制到 RAM
         for (n = 0; n < ((uint32_t)__RAM_VECTOR_TABLE_SIZE) / sizeof(uint32_t); n++)
         {
             __VECTOR_RAM[n] = __VECTOR_TABLE[n];
         }
-        /* Point the VTOR to the position of vector table */
+        // 将 VTOR 指向 RAM 中的向量表
         SCB->VTOR = (uint32_t)__VECTOR_RAM;
     }
 
-    /* make sure the __VECTOR_RAM is noncachable */
+    // 在 RAM 向量表中安装中断处理函数
     __VECTOR_RAM[irq + 16] = irqHandler;
 
     __enable_irq();
+
+#else /* !defined(USE_RAM_VECT_TAB) */
+    // ============================================================
+    // 2. 回退情况：RAM向量表未启用，仅生成警告
+    // ============================================================
+
+    // 使用 #warning 预处理器指令，在编译时生成警告
+    // 注意：某些编译器可能需要特定的编译选项才能显示 #warning
+    #warning "USE_RAM_VECT_TAB is not defined. InstallIRQHandler() will do nothing."
+
+    // 函数体为空，不做任何事情
+
+#endif /* defined(USE_RAM_VECT_TAB) */
 }
+
 #ifndef CPU_QN908X
 #if (defined(FSL_FEATURE_SOC_SYSCON_COUNT) && (FSL_FEATURE_SOC_SYSCON_COUNT > 0))
 
