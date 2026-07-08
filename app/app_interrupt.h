@@ -2,7 +2,7 @@
 #ifndef _APP_INTERRUPT_H_
 #define _APP_INTERRUPT_H_
 
-extern volatile uint32_t dwSysTicks;
+//extern volatile uint32_t g_ticks;
 extern volatile uint32_t dwLedTick;
 extern volatile uint32_t dwLedTime;
 

@@ -35,6 +35,8 @@
 #include "fsl_common.h"
 #include "fsl_gpio.h"
 
+#include "custom_def.h"
+
 /*******************************************************************************
  * Definitions
  ******************************************************************************/
@@ -53,7 +55,7 @@
 #define BOARD_DEBUG_SPI_CLK_FREQ 12000000
 
 #ifndef BOARD_DEBUG_UART_BAUDRATE
-#define BOARD_DEBUG_UART_BAUDRATE 115200
+#define BOARD_DEBUG_UART_BAUDRATE SERIAL_BAUDRATE
 #endif /* BOARD_DEBUG_UART_BAUDRATE */
 
 #define BOARD_LED_RED_GPIO GPIO

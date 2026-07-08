@@ -198,11 +198,15 @@ typedef enum IRQn {
 ** Start of section using anonymous unions
 */
 
-#if defined(__ARMCC_VERSION)
+#if defined(__ARMCC_VERSION) && (__ARMCC_VERSION < 6010050)
+  // ARM Compiler 5
   #pragma push
   #pragma anon_unions
+#elif defined(__clang__) && defined(__ARM_ARCH)
+  // ARM Compiler 6 (ARMCLANG) - ?????????,????
+  // ?????
 #elif defined(__GNUC__)
-  /* anonymous unions are enabled by default */
+  // GCC - ????
 #elif defined(__IAR_SYSTEMS_ICC__)
   #pragma language=extended
 #else
@@ -6357,14 +6361,10 @@ typedef struct {
 ** End of section using anonymous unions
 */
 
-#if defined(__ARMCC_VERSION)
+#if defined(__ARMCC_VERSION) && (__ARMCC_VERSION < 6010050)
   #pragma pop
-#elif defined(__GNUC__)
-  /* leave anonymous unions enabled */
 #elif defined(__IAR_SYSTEMS_ICC__)
   #pragma language=default
-#else
-  #error Not supported compiler type
 #endif
 
 /*!

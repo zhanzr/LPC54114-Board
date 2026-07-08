@@ -41,6 +41,8 @@
 #include "app_interrupt.h"
 #include "app_led.h"
 
+#include "utils.h"
+
 #include "ff.h"
 
 /*******************************************************************************
@@ -1246,7 +1248,7 @@ void timer_init(void)
 
 uint32_t timer_get_current_milliseconds(void)
 {
-    return dwSysTicks;
+    return HAL_GetTick();
 }
 
 void sdspi_host_init(void)

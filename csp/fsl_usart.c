@@ -32,6 +32,8 @@
 #include "fsl_device_registers.h"
 #include "fsl_flexcomm.h"
 
+#include "custom_def.h"
+
 enum _usart_transfer_states
 {
     kUSART_TxIdle, /* TX idle. */
@@ -182,7 +184,7 @@ void USART_GetDefaultConfig(usart_config_t *config)
     assert(NULL != config);
 
     /* Set always all members ! */
-    config->baudRate_Bps = 115200U;
+    config->baudRate_Bps = SERIAL_BAUDRATE;
     config->parityMode = kUSART_ParityDisabled;
     config->stopBitCount = kUSART_OneStopBit;
     config->bitCountPerChar = kUSART_8BitsPerChar;

@@ -53,6 +53,8 @@
 #include "diskio.h"
 #include "app_spisd.h"
 
+#include "custom_def.h"
+#include "utils.h"
 /*******************************************************************************
  * Definitions
  ******************************************************************************/
@@ -65,7 +67,9 @@ volatile float fPCTValue;
 static FATFS g_fileSystem; /* File system object */
 const TCHAR driverNumberBuffer[3U] = {SDSPIDISK + '0', ':', '/'};
 
-
+extern void *__Vectors;
+extern uint32_t Reset_Handler;
+extern uint32_t __Vectors_Size;
 /*******************************************************************************
  * Code
  ******************************************************************************/
@@ -92,15 +96,19 @@ int main(void)
 	
 	SysTick_Config(SystemCoreClock/1000);
 	
-	printf("\r\n-------------------------------\r\n\r\n");
-	printf("LPC5411x @ %u Hz.\r\n", SystemCoreClock);
-	printf("%08X\r\n", SCB->CPUID);
-	
   CLOCK_EnableClock(kCLOCK_InputMux);
   CLOCK_EnableClock(kCLOCK_Iocon);
   CLOCK_EnableClock(kCLOCK_Gpio0);
   CLOCK_EnableClock(kCLOCK_Gpio1);
 	
+	printf("\r\n-------------------------------\r\n\r\n");
+	printf("LPC5411x @ %u Hz.\r\n", SystemCoreClock);
+	printf("CC: %s\n", COMPILER_NAME);		
+	printf("%u Hz, %08X, CM:%d, FPU_USED:%d\n",
+		SystemCoreClock, SCB->CPUID,
+		__CORTEX_M, __FPU_USED);
+	printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(__Vectors), (uint32_t)(&Reset_Handler), (uint32_t)(main), (uint32_t)(SysTick_Config));		
+
 	led_init();
 	key_init();
 	adc_init();
@@ -171,6 +179,13 @@ int main(void)
 		}
 		
 		printf("Temp:%.2f\r", fPCTValue);
+		printf("CC: %s\n", COMPILER_NAME);		
+		printf("%u Hz, %08X, CM:%d, FPU_USED:%d\n",
+			SystemCoreClock, SCB->CPUID,
+			__CORTEX_M, __FPU_USED);
+		printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(__Vectors), (uint32_t)(&Reset_Handler), (uint32_t)(main), (uint32_t)(SysTick_Config));		
+
+		HAL_Delay(4000);
 		
 		usbdmsc_proc();
 		__WFI();

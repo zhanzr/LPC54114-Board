@@ -7,13 +7,13 @@
 #include "app_led.h"
 #include "app_adc.h"
 
-volatile uint32_t dwSysTicks = 0;
+extern volatile uint32_t g_ticks;
 volatile uint32_t dwLedTicks = 0;
 volatile uint32_t dwLedTime  = 1000;
 
 void SysTick_Handler(void)
 {
-	dwSysTicks++;
+	g_ticks++;
 	dwLedTicks++;
 	if(dwLedTicks >= dwLedTime)
   {
