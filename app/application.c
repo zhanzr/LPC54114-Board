@@ -1,33 +1,3 @@
-/*
- * Copyright (c) 2013 - 2015, Freescale Semiconductor, Inc.
- * All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without modification,
- * are permitted provided that the following conditions are met:
- *
- * o Redistributions of source code must retain the above copyright notice, this list
- *   of conditions and the following disclaimer.
- *
- * o Redistributions in binary form must reproduce the above copyright notice, this
- *   list of conditions and the following disclaimer in the documentation and/or
- *   other materials provided with the distribution.
- *
- * o Neither the name of Freescale Semiconductor, Inc. nor the names of its
- *   contributors may be used to endorse or promote products derived from this
- *   software without specific prior written permission.
- *
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
- * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
- * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
- * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
- * ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
- * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
- * ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
- * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- */
-
 #include "fsl_device_registers.h"
 #include "fsl_debug_console.h"
 #include "board.h"
@@ -53,8 +23,9 @@
 #include "diskio.h"
 #include "app_spisd.h"
 
-#include "custom_def.h"
 #include "utils.h"
+#include "custom_def.h"
+#include "dhry.h"
 /*******************************************************************************
  * Definitions
  ******************************************************************************/
@@ -68,8 +39,7 @@ static FATFS g_fileSystem; /* File system object */
 const TCHAR driverNumberBuffer[3U] = {SDSPIDISK + '0', ':', '/'};
 
 extern void *__Vectors;
-extern uint32_t Reset_Handler;
-extern uint32_t __Vectors_Size;
+extern void Proc_5 (void);
 /*******************************************************************************
  * Code
  ******************************************************************************/
@@ -94,7 +64,7 @@ int main(void)
 	
 	SystemCoreClockUpdate();
 	
-	SysTick_Config(SystemCoreClock/1000);
+	SysTick_Config(SystemCoreClock/configTICK_RATE_HZ);
 	
   CLOCK_EnableClock(kCLOCK_InputMux);
   CLOCK_EnableClock(kCLOCK_Iocon);
@@ -107,7 +77,7 @@ int main(void)
 	printf("%u Hz, %08X, CM:%d, FPU_USED:%d\n",
 		SystemCoreClock, SCB->CPUID,
 		__CORTEX_M, __FPU_USED);
-	printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(__Vectors), (uint32_t)(&Reset_Handler), (uint32_t)(main), (uint32_t)(SysTick_Config));		
+	printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(__Vectors), (uint32_t)(&Proc_5), (uint32_t)(main), (uint32_t)(SysTick_Config));		
 
 	led_init();
 	key_init();
@@ -143,7 +113,8 @@ int main(void)
 //		led_on(6);
 //	}
 
-	
+	  dhry_main(SystemCoreClock);
+
 	while (1) {				
 		led_toggle(0);
 		led_toggle(1);
@@ -171,9 +142,9 @@ int main(void)
 		printf("%u Hz, %08X, CM:%d, FPU_USED:%d\n",
 			SystemCoreClock, SCB->CPUID,
 			__CORTEX_M, __FPU_USED);
-		printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(__Vectors), (uint32_t)(&Reset_Handler), (uint32_t)(main), (uint32_t)(SysTick_Config));		
+		printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(__Vectors), (uint32_t)(&Proc_5), (uint32_t)(main), (uint32_t)(SysTick_Config));		
 
-		HAL_Delay(10000);
+		HAL_Delay(60 * 1000);
 		
 		usbdmsc_proc();
 		__WFI();
