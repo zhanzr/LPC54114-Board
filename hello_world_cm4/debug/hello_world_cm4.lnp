@@ -1,0 +1,22 @@
+--cpu=Cortex-M4.fp.sp
+"debug\board.o"
+"debug\clock_config.o"
+"debug\pin_mux.o"
+"debug\system_lpc54114_cm4.o"
+"debug\fsl_clock.o"
+"debug\fsl_common.o"
+"debug\fsl_flexcomm.o"
+"debug\fsl_gpio.o"
+"debug\fsl_power.o"
+"debug\fsl_reset.o"
+"debug\fsl_usart.o"
+"debug\mcmgr.o"
+"debug\mcmgr_internal_core_api_lpc54114.o"
+"debug\hello_world_core0.o"
+"debug\incbin.o"
+"debug\startup_lpc54114_cm4.o"
+"debug\fsl_debug_console.o"
+--library_type=microlib --diag_suppress 6314 --strict --scatter "LPC54114J256_cm4.scf"
+keil_lib_power.lib drivers/keil_lib_power.lib --remove --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\output\hello_world_cm4.map" -o debug\hello_world_cm4.out

@@ -1,0 +1,204 @@
+Dependencies for Project 'hello_world_cm4', Target 'hello_world_cm4 Debug': (DO NOT MODIFY !)
+CompilerVersion: 6240000::V6.24::ARMCLANG
+F (board/board.c)(0x59829318)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/board.o -MMD)
+I (drivers\fsl_common.h)(0x5982931A)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+I (drivers\fsl_clock.h)(0x5982931A)
+I (drivers\fsl_reset.h)(0x5982931A)
+I (board\clock_config.h)(0x59829318)
+I (board\board.h)(0x6A500F5F)
+I (drivers\fsl_gpio.h)(0x5982931A)
+I (utilities\fsl_debug_console.h)(0x5982931A)
+F (board/board.h)(0x6A500F5F)()
+F (board/clock_config.c)(0x59829318)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/clock_config.o -MMD)
+I (drivers\fsl_power.h)(0x5982931A)
+I (drivers\fsl_common.h)(0x5982931A)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+I (drivers\fsl_clock.h)(0x5982931A)
+I (drivers\fsl_reset.h)(0x5982931A)
+I (board\clock_config.h)(0x59829318)
+F (board/clock_config.h)(0x59829318)()
+F (board/pin_mux.c)(0x59829318)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/pin_mux.o -MMD)
+I (drivers\fsl_common.h)(0x5982931A)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+I (drivers\fsl_clock.h)(0x5982931A)
+I (drivers\fsl_reset.h)(0x5982931A)
+I (drivers\fsl_iocon.h)(0x5982931A)
+I (board\pin_mux.h)(0x59829318)
+F (board/pin_mux.h)(0x59829318)()
+F (CMSIS/arm_common_tables.h)(0x59829316)()
+F (CMSIS/arm_const_structs.h)(0x59829316)()
+F (CMSIS/arm_math.h)(0x59829316)()
+F (CMSIS/cmsis_armcc.h)(0x59829316)()
+F (CMSIS/cmsis_armcc_V6.h)(0x59829316)()
+F (CMSIS/cmsis_gcc.h)(0x59829316)()
+F (CMSIS/core_cm0plus.h)(0x59829316)()
+F (CMSIS/core_cm4.h)(0x59829316)()
+F (CMSIS/core_cmFunc.h)(0x59829316)()
+F (CMSIS/core_cmInstr.h)(0x59829316)()
+F (CMSIS/core_cmSimd.h)(0x59829316)()
+F (CMSIS/fsl_device_registers.h)(0x6A4E0B0E)()
+F (CMSIS/LPC54114_cm4.h)(0x6A4E0B0E)()
+F (CMSIS/LPC54114_cm4_features.h)(0x6A4E0B0E)()
+F (CMSIS/system_LPC54114_cm4.c)(0x6A4E0B0E)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/system_lpc54114_cm4.o -MMD)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+F (CMSIS/system_LPC54114_cm4.h)(0x6A4E0B0E)()
+F (doc/readme.txt)(0x59829318)()
+F (drivers/fsl_clock.c)(0x5982931A)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/fsl_clock.o -MMD)
+I (drivers\fsl_common.h)(0x5982931A)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+I (drivers\fsl_clock.h)(0x5982931A)
+I (drivers\fsl_reset.h)(0x5982931A)
+I (drivers\fsl_power.h)(0x5982931A)
+F (drivers/fsl_clock.h)(0x5982931A)()
+F (drivers/fsl_common.c)(0x6A50106E)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/fsl_common.o -MMD)
+I (drivers\fsl_common.h)(0x5982931A)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+I (drivers\fsl_clock.h)(0x5982931A)
+I (drivers\fsl_reset.h)(0x5982931A)
+I (utilities\fsl_debug_console.h)(0x5982931A)
+F (drivers/fsl_common.h)(0x5982931A)()
+F (drivers/fsl_flexcomm.c)(0x5982931A)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/fsl_flexcomm.o -MMD)
+I (drivers\fsl_common.h)(0x5982931A)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+I (drivers\fsl_clock.h)(0x5982931A)
+I (drivers\fsl_reset.h)(0x5982931A)
+I (drivers\fsl_flexcomm.h)(0x5982931A)
+F (drivers/fsl_flexcomm.h)(0x5982931A)()
+F (drivers/fsl_gpio.c)(0x5982931A)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/fsl_gpio.o -MMD)
+I (drivers\fsl_gpio.h)(0x5982931A)
+I (drivers\fsl_common.h)(0x5982931A)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+I (drivers\fsl_clock.h)(0x5982931A)
+I (drivers\fsl_reset.h)(0x5982931A)
+F (drivers/fsl_gpio.h)(0x5982931A)()
+F (drivers/fsl_iocon.h)(0x5982931A)()
+F (drivers/fsl_mailbox.h)(0x5982931A)()
+F (drivers/fsl_power.c)(0x5982931A)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/fsl_power.o -MMD)
+I (drivers\fsl_common.h)(0x5982931A)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+I (drivers\fsl_clock.h)(0x5982931A)
+I (drivers\fsl_reset.h)(0x5982931A)
+I (drivers\fsl_power.h)(0x5982931A)
+F (drivers/fsl_power.h)(0x5982931A)()
+F (drivers/fsl_reset.c)(0x5982931A)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/fsl_reset.o -MMD)
+I (drivers\fsl_common.h)(0x5982931A)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+I (drivers\fsl_clock.h)(0x5982931A)
+I (drivers\fsl_reset.h)(0x5982931A)
+F (drivers/fsl_reset.h)(0x5982931A)()
+F (drivers/fsl_usart.c)(0x5982931A)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/fsl_usart.o -MMD)
+I (drivers\fsl_usart.h)(0x5982931A)
+I (drivers\fsl_common.h)(0x5982931A)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+I (drivers\fsl_clock.h)(0x5982931A)
+I (drivers\fsl_reset.h)(0x5982931A)
+I (drivers\fsl_flexcomm.h)(0x5982931A)
+F (drivers/fsl_usart.h)(0x5982931A)()
+F (mcmgr/doc/dir_68267d1309a1af8e8297ef4c3efbcdba.html)(0x5982933C)()
+F (mcmgr/doc/group__mcmgr.html)(0x5982933C)()
+F (mcmgr/doc/index.html)(0x5982933C)()
+F (mcmgr/doc/mcmgr_8h_source.html)(0x5982933C)()
+F (mcmgr/doc/modules.html)(0x5982933C)()
+F (mcmgr/doc/search/all_0.html)(0x5982933C)()
+F (mcmgr/doc/search/all_1.html)(0x5982933C)()
+F (mcmgr/doc/search/all_2.html)(0x5982933C)()
+F (mcmgr/doc/search/enums_0.html)(0x5982933C)()
+F (mcmgr/doc/search/enums_1.html)(0x5982933C)()
+F (mcmgr/doc/search/enumvalues_0.html)(0x5982933C)()
+F (mcmgr/doc/search/functions_0.html)(0x5982933C)()
+F (mcmgr/doc/search/groups_0.html)(0x5982933C)()
+F (mcmgr/doc/search/nomatches.html)(0x5982933C)()
+F (mcmgr/doc/search/pages_0.html)(0x5982933C)()
+F (mcmgr/doc/search/typedefs_0.html)(0x5982933C)()
+F (mcmgr/mcmgr.c)(0x5982933C)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/mcmgr.o -MMD)
+I (mcmgr\mcmgr.h)(0x5982933C)
+I (mcmgr\mcmgr_internal_core_api.h)(0x5982933C)
+F (mcmgr/mcmgr.h)(0x5982933C)()
+F (mcmgr/mcmgr_internal_core_api.h)(0x5982933C)()
+F (mcmgr/mcmgr_internal_core_api_lpc54114.c)(0x6A50101D)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/mcmgr_internal_core_api_lpc54114.o -MMD)
+I (mcmgr\mcmgr_internal_core_api.h)(0x5982933C)
+I (mcmgr\mcmgr.h)(0x5982933C)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+I (drivers\fsl_mailbox.h)(0x5982931A)
+I (drivers\fsl_common.h)(0x5982931A)
+I (drivers\fsl_clock.h)(0x5982931A)
+I (drivers\fsl_reset.h)(0x5982931A)
+F (readme.txt)(0x5982933C)()
+F (source/hello_world_core0.c)(0x6A501001)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/hello_world_core0.o -MMD)
+I (utilities\fsl_debug_console.h)(0x5982931A)
+I (drivers\fsl_common.h)(0x5982931A)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+I (drivers\fsl_clock.h)(0x5982931A)
+I (drivers\fsl_reset.h)(0x5982931A)
+I (drivers\fsl_gpio.h)(0x5982931A)
+I (board\board.h)(0x6A500F5F)
+I (board\clock_config.h)(0x59829318)
+I (mcmgr\mcmgr.h)(0x5982933C)
+I (board\pin_mux.h)(0x59829318)
+F (source/incbin.s)(0x59829318)(--target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -masm=auto  -Wa,armasm,--diag_suppress=A1950W -c-gdwarf-4 -Wa,armasm,--pd,"__MICROLIB SETA 1" -I startup -I CMSIS -I doc -I source -I mcmgr -I utilities -I drivers -I board -I ../hello_world_cm0plus/debug-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-Wa,armasm,--pd,"__UVISION_VERSION SETA 543" -Wa,armasm,--pd,"CPU_LPC54114J256BD64_cm4 SETA 1" -Wa,armasm,--pd,"CPU_LPC54114J256_M4 SETA 1" -Wa,armasm,--pd,"DEBUG SETA 1"-o debug/incbin.o)
+F (startup/startup_LPC54114_cm4.s)(0x5982931A)(--target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -masm=auto  -Wa,armasm,--diag_suppress=A1950W -c-gdwarf-4 -Wa,armasm,--pd,"__MICROLIB SETA 1" -I startup -I CMSIS -I doc -I source -I mcmgr -I utilities -I drivers -I board -I ../hello_world_cm0plus/debug-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-Wa,armasm,--pd,"__UVISION_VERSION SETA 543" -Wa,armasm,--pd,"CPU_LPC54114J256BD64_cm4 SETA 1" -Wa,armasm,--pd,"CPU_LPC54114J256_M4 SETA 1" -Wa,armasm,--pd,"DEBUG SETA 1"-o debug/startup_lpc54114_cm4.o)
+F (utilities/fsl_debug_console.c)(0x5982931A)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O1 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I CMSIS -I board -I doc -I drivers -I mcmgr -I source -I startup -I utilities-ID:/Arm/Packs/NXP/LPC54114_DFP/13.0.0-ID:/Keil_v5/ARM/CMSIS/Include-D__UVISION_VERSION="543" -DCPU_LPC54114J256BD64_cm4 -DDEBUG -DCORE1_IMAGE_COPY_TO_RAM -DCPU_LPC54114J256BD64_cm4-o debug/fsl_debug_console.o -MMD)
+I (utilities\fsl_debug_console.h)(0x5982931A)
+I (drivers\fsl_common.h)(0x5982931A)
+I (CMSIS\fsl_device_registers.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\core_cm4.h)(0x59829316)
+I (CMSIS\system_LPC54114_cm4.h)(0x6A4E0B0E)
+I (CMSIS\LPC54114_cm4_features.h)(0x6A4E0B0E)
+I (drivers\fsl_clock.h)(0x5982931A)
+I (drivers\fsl_reset.h)(0x5982931A)
+I (drivers\fsl_usart.h)(0x5982931A)
+F (utilities/fsl_debug_console.h)(0x5982931A)()
