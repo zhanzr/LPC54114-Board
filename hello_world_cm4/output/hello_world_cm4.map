@@ -9,6 +9,21 @@ Section Cross References
     board.o(.text.BOARD_InitDebugConsole) refers to fsl_debug_console.o(.text.DbgConsole_Init) for DbgConsole_Init
     board.o(.text.BOARD_InitDebugConsole) refers to fsl_common.o(.text.__aeabi_assert) for __aeabi_assert
     board.o(.ARM.exidx.text.BOARD_InitDebugConsole) refers to board.o(.text.BOARD_InitDebugConsole) for [Anonymous Symbol]
+    board.o(.text.LED_RED_INIT) refers to fsl_gpio.o(.text.GPIO_PinInit) for GPIO_PinInit
+    board.o(.ARM.exidx.text.LED_RED_INIT) refers to board.o(.text.LED_RED_INIT) for [Anonymous Symbol]
+    board.o(.ARM.exidx.text.LED_RED_ON) refers to board.o(.text.LED_RED_ON) for [Anonymous Symbol]
+    board.o(.ARM.exidx.text.LED_RED_OFF) refers to board.o(.text.LED_RED_OFF) for [Anonymous Symbol]
+    board.o(.ARM.exidx.text.LED_RED_TOGGLE) refers to board.o(.text.LED_RED_TOGGLE) for [Anonymous Symbol]
+    board.o(.text.LED_GREEN_INIT) refers to fsl_gpio.o(.text.GPIO_PinInit) for GPIO_PinInit
+    board.o(.ARM.exidx.text.LED_GREEN_INIT) refers to board.o(.text.LED_GREEN_INIT) for [Anonymous Symbol]
+    board.o(.ARM.exidx.text.LED_GREEN_ON) refers to board.o(.text.LED_GREEN_ON) for [Anonymous Symbol]
+    board.o(.ARM.exidx.text.LED_GREEN_OFF) refers to board.o(.text.LED_GREEN_OFF) for [Anonymous Symbol]
+    board.o(.ARM.exidx.text.LED_GREEN_TOGGLE) refers to board.o(.text.LED_GREEN_TOGGLE) for [Anonymous Symbol]
+    board.o(.text.LED_BLUE_INIT) refers to fsl_gpio.o(.text.GPIO_PinInit) for GPIO_PinInit
+    board.o(.ARM.exidx.text.LED_BLUE_INIT) refers to board.o(.text.LED_BLUE_INIT) for [Anonymous Symbol]
+    board.o(.ARM.exidx.text.LED_BLUE_ON) refers to board.o(.text.LED_BLUE_ON) for [Anonymous Symbol]
+    board.o(.ARM.exidx.text.LED_BLUE_OFF) refers to board.o(.text.LED_BLUE_OFF) for [Anonymous Symbol]
+    board.o(.ARM.exidx.text.LED_BLUE_TOGGLE) refers to board.o(.text.LED_BLUE_TOGGLE) for [Anonymous Symbol]
     clock_config.o(.text.BOARD_BootClockFRO12M) refers to fsl_clock.o(.text.CLOCK_AttachClk) for CLOCK_AttachClk
     clock_config.o(.text.BOARD_BootClockFRO12M) refers to fsl_clock.o(.text.CLOCK_SetupFROClocking) for CLOCK_SetupFROClocking
     clock_config.o(.text.BOARD_BootClockFRO12M) refers to fsl_power_lib.o(i.POWER_SetVoltageForFreq) for POWER_SetVoltageForFreq
@@ -357,6 +372,30 @@ Removing Unused input sections from the image.
 
     Removing board.o(.text), (0 bytes).
     Removing board.o(.ARM.exidx.text.BOARD_InitDebugConsole), (8 bytes).
+    Removing board.o(.text.LED_RED_INIT), (34 bytes).
+    Removing board.o(.ARM.exidx.text.LED_RED_INIT), (8 bytes).
+    Removing board.o(.text.LED_RED_ON), (16 bytes).
+    Removing board.o(.ARM.exidx.text.LED_RED_ON), (8 bytes).
+    Removing board.o(.text.LED_RED_OFF), (16 bytes).
+    Removing board.o(.ARM.exidx.text.LED_RED_OFF), (8 bytes).
+    Removing board.o(.text.LED_RED_TOGGLE), (16 bytes).
+    Removing board.o(.ARM.exidx.text.LED_RED_TOGGLE), (8 bytes).
+    Removing board.o(.text.LED_GREEN_INIT), (34 bytes).
+    Removing board.o(.ARM.exidx.text.LED_GREEN_INIT), (8 bytes).
+    Removing board.o(.text.LED_GREEN_ON), (16 bytes).
+    Removing board.o(.ARM.exidx.text.LED_GREEN_ON), (8 bytes).
+    Removing board.o(.text.LED_GREEN_OFF), (16 bytes).
+    Removing board.o(.ARM.exidx.text.LED_GREEN_OFF), (8 bytes).
+    Removing board.o(.text.LED_GREEN_TOGGLE), (16 bytes).
+    Removing board.o(.ARM.exidx.text.LED_GREEN_TOGGLE), (8 bytes).
+    Removing board.o(.text.LED_BLUE_INIT), (34 bytes).
+    Removing board.o(.ARM.exidx.text.LED_BLUE_INIT), (8 bytes).
+    Removing board.o(.text.LED_BLUE_ON), (16 bytes).
+    Removing board.o(.ARM.exidx.text.LED_BLUE_ON), (8 bytes).
+    Removing board.o(.text.LED_BLUE_OFF), (16 bytes).
+    Removing board.o(.ARM.exidx.text.LED_BLUE_OFF), (8 bytes).
+    Removing board.o(.text.LED_BLUE_TOGGLE), (16 bytes).
+    Removing board.o(.ARM.exidx.text.LED_BLUE_TOGGLE), (8 bytes).
     Removing board.o(.rodata.ExtClockIn), (4 bytes).
     Removing clock_config.o(.text), (0 bytes).
     Removing clock_config.o(.text.BOARD_BootClockFRO12M), (82 bytes).
@@ -553,7 +592,7 @@ Removing Unused input sections from the image.
     Removing fsl_power_lib.o(i.POWER_setLpVdLevel), (60 bytes).
     Removing fsl_power_lib.o(.bss), (1024 bytes).
 
-197 unused section(s) (total 10470 bytes) removed from the image.
+221 unused section(s) (total 10812 bytes) removed from the image.
 
 ==============================================================================
 
@@ -661,59 +700,59 @@ Image Symbol Table
     [Anonymous Symbol]                       0x00001824   Section        0  fsl_usart.o(.text.USART_WriteBlocking)
     [Anonymous Symbol]                       0x00001868   Section        0  fsl_common.o(.text.__aeabi_assert)
     [Anonymous Symbol]                       0x000018a4   Section        0  hello_world_core0.o(.text.main)
-    mcmgr_get_core_property_lpc54114         0x00001a25   Thumb Code     4  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_get_core_property_lpc54114)
-    [Anonymous Symbol]                       0x00001a24   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_get_core_property_lpc54114)
-    mcmgr_get_current_core_lpc54114          0x00001a29   Thumb Code     4  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_get_current_core_lpc54114)
-    [Anonymous Symbol]                       0x00001a28   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_get_current_core_lpc54114)
-    mcmgr_get_startup_data_lpc54114          0x00001a2d   Thumb Code    32  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_get_startup_data_lpc54114)
-    [Anonymous Symbol]                       0x00001a2c   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_get_startup_data_lpc54114)
-    mcmgr_init_lpc54114                      0x00001a4d   Thumb Code    26  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_init_lpc54114)
-    [Anonymous Symbol]                       0x00001a4c   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_init_lpc54114)
-    mcmgr_load_app_lpc54114                  0x00001a69   Thumb Code     4  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_load_app_lpc54114)
-    [Anonymous Symbol]                       0x00001a68   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_load_app_lpc54114)
-    mcmgr_signal_ready_lpc54114              0x00001a6d   Thumb Code    24  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_signal_ready_lpc54114)
-    [Anonymous Symbol]                       0x00001a6c   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_signal_ready_lpc54114)
-    mcmgr_start_core_lpc54114                0x00001a85   Thumb Code    98  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_start_core_lpc54114)
-    [Anonymous Symbol]                       0x00001a84   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_start_core_lpc54114)
-    mcmgr_stop_core_lpc54114                 0x00001ae9   Thumb Code    38  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_stop_core_lpc54114)
-    [Anonymous Symbol]                       0x00001ae8   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_stop_core_lpc54114)
-    i.POWER_SetVoltageForFreq                0x00001b10   Section        0  fsl_power_lib.o(i.POWER_SetVoltageForFreq)
-    POWER_setVdLevel                         0x00001c3d   Thumb Code    14  fsl_power_lib.o(i.POWER_setVdLevel)
-    i.POWER_setVdLevel                       0x00001c3c   Section        0  fsl_power_lib.o(i.POWER_setVdLevel)
-    i.__scatterload_copy                     0x00001c50   Section       14  handlers.o(i.__scatterload_copy)
-    i.__scatterload_null                     0x00001c5e   Section        2  handlers.o(i.__scatterload_null)
-    i.__scatterload_zeroinit                 0x00001c60   Section       14  handlers.o(i.__scatterload_zeroinit)
-    wdtFreqLookup                            0x00001c6e   Data          32  fsl_clock.o(.rodata.cst32)
-    [Anonymous Symbol]                       0x00001c6e   Section        0  fsl_clock.o(.rodata.cst32)
-    s_flexcommBaseAddrs                      0x00001c90   Data          32  fsl_flexcomm.o(.rodata.cst32)
-    [Anonymous Symbol]                       0x00001c90   Section        0  fsl_flexcomm.o(.rodata.cst32)
-    s_mcmgrCores                             0x00001cc0   Data          80  mcmgr_internal_core_api_lpc54114.o(.rodata.s_mcmgrCores)
-    [Anonymous Symbol]                       0x00001cc0   Section        0  mcmgr_internal_core_api_lpc54114.o(.rodata.s_mcmgrCores)
-    s_mcmgrMemRegs                           0x00001d10   Data          16  mcmgr_internal_core_api_lpc54114.o(.rodata.s_mcmgrMemRegs)
-    [Anonymous Symbol]                       0x00001d10   Section        0  mcmgr_internal_core_api_lpc54114.o(.rodata.s_mcmgrMemRegs)
-    .L.str.1                                 0x00001d20   Data          23  fsl_flexcomm.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x00001d20   Section        0  fsl_flexcomm.o(.rodata.str1.1)
-    .L.str                                   0x00001d37   Data           6  fsl_flexcomm.o(.rodata.str1.1)
-    .L.str.1                                 0x00001d3d   Data          20  fsl_reset.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x00001d3d   Section        0  fsl_reset.o(.rodata.str1.1)
-    .L.str                                   0x00001d51   Data          13  fsl_reset.o(.rodata.str1.1)
-    .L.str                                   0x00001d5e   Data           6  fsl_usart.o(.rodata.str1.1)
-    .L.str.8                                 0x00001d5e   Data          36  fsl_usart.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x00001d5e   Section        0  fsl_usart.o(.rodata.str1.1)
-    .L.str.2                                 0x00001d78   Data          13  fsl_usart.o(.rodata.str1.1)
-    .L.str.3                                 0x00001d85   Data          15  fsl_usart.o(.rodata.str1.1)
-    .L.str.7                                 0x00001deb   Data          63  fsl_usart.o(.rodata.str1.1)
-    .L.str.10                                0x00001df7   Data          56  fsl_usart.o(.rodata.str1.1)
-    .L.str.1                                 0x00001e2a   Data          20  fsl_usart.o(.rodata.str1.1)
-    .L.str.11                                0x00001e2f   Data          49  fsl_usart.o(.rodata.str1.1)
-    .L.str.12                                0x00001e60   Data          14  fsl_usart.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x00001e68   Section        0  mcmgr_internal_core_api_lpc54114.o(.rodata.str1.1)
-    .L.str.5                                 0x00001e77   Data          25  hello_world_core0.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x00001e77   Section        0  hello_world_core0.o(.rodata.str1.1)
-    .L.str.6                                 0x00001e90   Data          25  hello_world_core0.o(.rodata.str1.1)
-    .L.str.1                                 0x00001ea9   Data          26  hello_world_core0.o(.rodata.str1.1)
-    .L.str                                   0x00001ec3   Data          54  hello_world_core0.o(.rodata.str1.1)
-    M0CODE                                   0x00030000   Section     2732  incbin.o(M0CODE)
+    mcmgr_get_core_property_lpc54114         0x00001a29   Thumb Code     4  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_get_core_property_lpc54114)
+    [Anonymous Symbol]                       0x00001a28   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_get_core_property_lpc54114)
+    mcmgr_get_current_core_lpc54114          0x00001a2d   Thumb Code     4  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_get_current_core_lpc54114)
+    [Anonymous Symbol]                       0x00001a2c   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_get_current_core_lpc54114)
+    mcmgr_get_startup_data_lpc54114          0x00001a31   Thumb Code    32  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_get_startup_data_lpc54114)
+    [Anonymous Symbol]                       0x00001a30   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_get_startup_data_lpc54114)
+    mcmgr_init_lpc54114                      0x00001a51   Thumb Code    26  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_init_lpc54114)
+    [Anonymous Symbol]                       0x00001a50   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_init_lpc54114)
+    mcmgr_load_app_lpc54114                  0x00001a6d   Thumb Code     4  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_load_app_lpc54114)
+    [Anonymous Symbol]                       0x00001a6c   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_load_app_lpc54114)
+    mcmgr_signal_ready_lpc54114              0x00001a71   Thumb Code    24  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_signal_ready_lpc54114)
+    [Anonymous Symbol]                       0x00001a70   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_signal_ready_lpc54114)
+    mcmgr_start_core_lpc54114                0x00001a89   Thumb Code    98  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_start_core_lpc54114)
+    [Anonymous Symbol]                       0x00001a88   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_start_core_lpc54114)
+    mcmgr_stop_core_lpc54114                 0x00001aed   Thumb Code    38  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_stop_core_lpc54114)
+    [Anonymous Symbol]                       0x00001aec   Section        0  mcmgr_internal_core_api_lpc54114.o(.text.mcmgr_stop_core_lpc54114)
+    i.POWER_SetVoltageForFreq                0x00001b14   Section        0  fsl_power_lib.o(i.POWER_SetVoltageForFreq)
+    POWER_setVdLevel                         0x00001c41   Thumb Code    14  fsl_power_lib.o(i.POWER_setVdLevel)
+    i.POWER_setVdLevel                       0x00001c40   Section        0  fsl_power_lib.o(i.POWER_setVdLevel)
+    i.__scatterload_copy                     0x00001c54   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x00001c62   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x00001c64   Section       14  handlers.o(i.__scatterload_zeroinit)
+    wdtFreqLookup                            0x00001c72   Data          32  fsl_clock.o(.rodata.cst32)
+    [Anonymous Symbol]                       0x00001c72   Section        0  fsl_clock.o(.rodata.cst32)
+    s_flexcommBaseAddrs                      0x00001c94   Data          32  fsl_flexcomm.o(.rodata.cst32)
+    [Anonymous Symbol]                       0x00001c94   Section        0  fsl_flexcomm.o(.rodata.cst32)
+    s_mcmgrCores                             0x00001cc4   Data          80  mcmgr_internal_core_api_lpc54114.o(.rodata.s_mcmgrCores)
+    [Anonymous Symbol]                       0x00001cc4   Section        0  mcmgr_internal_core_api_lpc54114.o(.rodata.s_mcmgrCores)
+    s_mcmgrMemRegs                           0x00001d14   Data          16  mcmgr_internal_core_api_lpc54114.o(.rodata.s_mcmgrMemRegs)
+    [Anonymous Symbol]                       0x00001d14   Section        0  mcmgr_internal_core_api_lpc54114.o(.rodata.s_mcmgrMemRegs)
+    .L.str.1                                 0x00001d24   Data          23  fsl_flexcomm.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x00001d24   Section        0  fsl_flexcomm.o(.rodata.str1.1)
+    .L.str                                   0x00001d3b   Data           6  fsl_flexcomm.o(.rodata.str1.1)
+    .L.str.1                                 0x00001d41   Data          20  fsl_reset.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x00001d41   Section        0  fsl_reset.o(.rodata.str1.1)
+    .L.str                                   0x00001d55   Data          13  fsl_reset.o(.rodata.str1.1)
+    .L.str                                   0x00001d62   Data           6  fsl_usart.o(.rodata.str1.1)
+    .L.str.8                                 0x00001d62   Data          36  fsl_usart.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x00001d62   Section        0  fsl_usart.o(.rodata.str1.1)
+    .L.str.2                                 0x00001d7c   Data          13  fsl_usart.o(.rodata.str1.1)
+    .L.str.3                                 0x00001d89   Data          15  fsl_usart.o(.rodata.str1.1)
+    .L.str.7                                 0x00001def   Data          63  fsl_usart.o(.rodata.str1.1)
+    .L.str.10                                0x00001dfb   Data          56  fsl_usart.o(.rodata.str1.1)
+    .L.str.1                                 0x00001e2e   Data          20  fsl_usart.o(.rodata.str1.1)
+    .L.str.11                                0x00001e33   Data          49  fsl_usart.o(.rodata.str1.1)
+    .L.str.12                                0x00001e64   Data          14  fsl_usart.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x00001e6c   Section        0  mcmgr_internal_core_api_lpc54114.o(.rodata.str1.1)
+    .L.str.7                                 0x00001e7b   Data          25  hello_world_core0.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x00001e7b   Section        0  hello_world_core0.o(.rodata.str1.1)
+    .L.str.8                                 0x00001e94   Data          25  hello_world_core0.o(.rodata.str1.1)
+    .L.str.1                                 0x00001ead   Data          26  hello_world_core0.o(.rodata.str1.1)
+    .L.str                                   0x00001ec7   Data          54  hello_world_core0.o(.rodata.str1.1)
+    M0CODE                                   0x00030000   Section     2840  incbin.o(M0CODE)
     s_Pll_Freq                               0x20000008   Data           4  fsl_clock.o(.bss.s_Pll_Freq)
     [Anonymous Symbol]                       0x20000008   Section        0  fsl_clock.o(.bss.s_Pll_Freq)
     s_debugConsole.0                         0x2000000c   Data           1  fsl_debug_console.o(.bss.s_debugConsole.0)
@@ -845,7 +884,7 @@ Image Symbol Table
     CLOCK_GetCoreSysClkFreq                  0x000004dd   Thumb Code   206  fsl_clock.o(.text.CLOCK_GetCoreSysClkFreq)
     CLOCK_GetFRGInputClock                   0x000005ad   Thumb Code   116  fsl_clock.o(.text.CLOCK_GetFRGInputClock)
     CLOCK_GetFreq                            0x00000621   Thumb Code  1512  fsl_clock.o(.text.CLOCK_GetFreq)
-    Image$$CORE1_REGION$$Length              0x00000aac   Number         0  anon$$obj.o ABSOLUTE
+    Image$$CORE1_REGION$$Length              0x00000b18   Number         0  anon$$obj.o ABSOLUTE
     CLOCK_GetWdtOscFreq                      0x00000c09   Thumb Code    58  fsl_clock.o(.text.CLOCK_GetWdtOscFreq)
     CLOCK_SetClkDiv                          0x00000c45   Thumb Code    36  fsl_clock.o(.text.CLOCK_SetClkDiv)
     CLOCK_SetFLASHAccessCyclesForFreq        0x00000c69   Thumb Code   102  fsl_clock.o(.text.CLOCK_SetFLASHAccessCyclesForFreq)
@@ -872,17 +911,17 @@ Image Symbol Table
     USART_Init                               0x00001679   Thumb Code   368  fsl_usart.o(.text.USART_Init)
     USART_WriteBlocking                      0x00001825   Thumb Code    68  fsl_usart.o(.text.USART_WriteBlocking)
     __aeabi_assert                           0x00001869   Thumb Code    16  fsl_common.o(.text.__aeabi_assert)
-    main                                     0x000018a5   Thumb Code   248  hello_world_core0.o(.text.main)
-    POWER_SetVoltageForFreq                  0x00001b11   Thumb Code   260  fsl_power_lib.o(i.POWER_SetVoltageForFreq)
-    __scatterload_copy                       0x00001c51   Thumb Code    14  handlers.o(i.__scatterload_copy)
-    __scatterload_null                       0x00001c5f   Thumb Code     2  handlers.o(i.__scatterload_null)
-    __scatterload_zeroinit                   0x00001c61   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    g_mcmgrSystem                            0x00001cb0   Data          16  mcmgr_internal_core_api_lpc54114.o(.rodata.g_mcmgrSystem)
-    Region$$Table$$Base                      0x00001efc   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x00001f1c   Number         0  anon$$obj.o(Region$$Table)
+    main                                     0x000018a5   Thumb Code   252  hello_world_core0.o(.text.main)
+    POWER_SetVoltageForFreq                  0x00001b15   Thumb Code   260  fsl_power_lib.o(i.POWER_SetVoltageForFreq)
+    __scatterload_copy                       0x00001c55   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x00001c63   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x00001c65   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    g_mcmgrSystem                            0x00001cb4   Data          16  mcmgr_internal_core_api_lpc54114.o(.rodata.g_mcmgrSystem)
+    Region$$Table$$Base                      0x00001f00   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x00001f20   Number         0  anon$$obj.o(Region$$Table)
     Image$$CORE1_REGION$$Base                0x00030000   Number         0  anon$$obj.o ABSOLUTE
     m0_image_start                           0x00030000   Data           0  incbin.o(M0CODE)
-    m0_image_end                             0x00030aac   Data           0  incbin.o(M0CODE)
+    m0_image_end                             0x00030b18   Data           0  incbin.o(M0CODE)
     Image$$ARM_LIB_STACK$$ZI$$Limit          0x04008000   Number         0  anon$$obj.o ABSOLUTE
     SystemCoreClock                          0x20000000   Data           4  system_lpc54114_cm4.o(.data.SystemCoreClock)
     g_I2S_Mclk_Freq                          0x20000004   Data           4  fsl_clock.o(.bss.g_I2S_Mclk_Freq)
@@ -895,160 +934,160 @@ Memory Map of the image
 
   Image Entry point : 0x000000e1
 
-  Load Region LR_m_text (Base: 0x00000000, Size: 0x00001f20, Max: 0x00030000, ABSOLUTE)
+  Load Region LR_m_text (Base: 0x00000000, Size: 0x00001f24, Max: 0x00030000, ABSOLUTE)
 
     Execution Region VECTOR_ROM (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x000000e0, Max: 0x000000e0, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x00000000   0x00000000   0x000000e0   Data   RO          318    RESET               startup_lpc54114_cm4.o
+    0x00000000   0x00000000   0x000000e0   Data   RO          343    RESET               startup_lpc54114_cm4.o
 
 
-    Execution Region VECTOR_RAM (Exec base: 0x00000000, Load base: 0x00001f1c, Size: 0x00000000, Max: 0x00000000, ABSOLUTE)
+    Execution Region VECTOR_RAM (Exec base: 0x00000000, Load base: 0x00001f20, Size: 0x00000000, Max: 0x00000000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x00000000        -       0x00000000   Zero   RW            1    VECTOR_RAM.bss      anon$$obj.o
 
 
-    Execution Region ER_m_text (Exec base: 0x000000e0, Load base: 0x000000e0, Size: 0x00001e3c, Max: 0x0002ff20, ABSOLUTE)
+    Execution Region ER_m_text (Exec base: 0x000000e0, Load base: 0x000000e0, Size: 0x00001e40, Max: 0x0002ff20, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x000000e0   0x000000e0   0x00000000   Code   RO          381  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
-    0x000000e0   0x000000e0   0x00000004   Code   RO          394    .ARM.Collect$$$$00000003  mc_w.l(entry4.o)
-    0x000000e4   0x000000e4   0x00000004   Code   RO          397    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
-    0x000000e8   0x000000e8   0x00000000   Code   RO          399    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
-    0x000000e8   0x000000e8   0x00000000   Code   RO          401    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
-    0x000000e8   0x000000e8   0x00000008   Code   RO          402    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
-    0x000000f0   0x000000f0   0x00000000   Code   RO          404    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
-    0x000000f0   0x000000f0   0x00000000   Code   RO          406    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
-    0x000000f0   0x000000f0   0x00000004   Code   RO          395    .ARM.Collect$$$$00002714  mc_w.l(entry4.o)
-    0x000000f4   0x000000f4   0x000001b8   Code   RO          320    .text               startup_lpc54114_cm4.o
-    0x000002ac   0x000002ac   0x00000024   Code   RO          386    .text               mc_w.l(memcpya.o)
-    0x000002d0   0x000002d0   0x0000000e   Code   RO          390    .text               mc_w.l(strlen.o)
-    0x000002de   0x000002de   0x0000001e   Code   RO          408    .text               mc_w.l(llshl.o)
-    0x000002fc   0x000002fc   0x00000004   Code   RO          319    .ARM.__at_0x02FC    startup_lpc54114_cm4.o
-    0x00000300   0x00000300   0x00000062   Code   RO          384    .text               mc_w.l(uldiv.o)
-    0x00000362   0x00000362   0x00000020   Code   RO          410    .text               mc_w.l(llushr.o)
+    0x000000e0   0x000000e0   0x00000000   Code   RO          406  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x000000e0   0x000000e0   0x00000004   Code   RO          419    .ARM.Collect$$$$00000003  mc_w.l(entry4.o)
+    0x000000e4   0x000000e4   0x00000004   Code   RO          422    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x000000e8   0x000000e8   0x00000000   Code   RO          424    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x000000e8   0x000000e8   0x00000000   Code   RO          426    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x000000e8   0x000000e8   0x00000008   Code   RO          427    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x000000f0   0x000000f0   0x00000000   Code   RO          429    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x000000f0   0x000000f0   0x00000000   Code   RO          431    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x000000f0   0x000000f0   0x00000004   Code   RO          420    .ARM.Collect$$$$00002714  mc_w.l(entry4.o)
+    0x000000f4   0x000000f4   0x000001b8   Code   RO          345    .text               startup_lpc54114_cm4.o
+    0x000002ac   0x000002ac   0x00000024   Code   RO          411    .text               mc_w.l(memcpya.o)
+    0x000002d0   0x000002d0   0x0000000e   Code   RO          415    .text               mc_w.l(strlen.o)
+    0x000002de   0x000002de   0x0000001e   Code   RO          433    .text               mc_w.l(llshl.o)
+    0x000002fc   0x000002fc   0x00000004   Code   RO          344    .ARM.__at_0x02FC    startup_lpc54114_cm4.o
+    0x00000300   0x00000300   0x00000062   Code   RO          409    .text               mc_w.l(uldiv.o)
+    0x00000362   0x00000362   0x00000020   Code   RO          435    .text               mc_w.l(llushr.o)
     0x00000382   0x00000382   0x00000002   PAD
-    0x00000384   0x00000384   0x00000030   Code   RO          412    .text               mc_w.l(init.o)
-    0x000003b4   0x000003b4   0x00000054   Code   RO           17    .text.BOARD_BootClockFROHF48M  clock_config.o
+    0x00000384   0x00000384   0x00000030   Code   RO          437    .text               mc_w.l(init.o)
+    0x000003b4   0x000003b4   0x00000054   Code   RO           42    .text.BOARD_BootClockFROHF48M  clock_config.o
     0x00000408   0x00000408   0x00000064   Code   RO            5    .text.BOARD_InitDebugConsole  board.o
-    0x0000046c   0x0000046c   0x00000022   Code   RO           30    .text.BOARD_InitPins_Core0  pin_mux.o
+    0x0000046c   0x0000046c   0x00000022   Code   RO           55    .text.BOARD_InitPins_Core0  pin_mux.o
     0x0000048e   0x0000048e   0x00000002   PAD
-    0x00000490   0x00000490   0x0000004c   Code   RO           58    .text.CLOCK_AttachClk  fsl_clock.o
-    0x000004dc   0x000004dc   0x000000ce   Code   RO           76    .text.CLOCK_GetCoreSysClkFreq  fsl_clock.o
+    0x00000490   0x00000490   0x0000004c   Code   RO           83    .text.CLOCK_AttachClk  fsl_clock.o
+    0x000004dc   0x000004dc   0x000000ce   Code   RO          101    .text.CLOCK_GetCoreSysClkFreq  fsl_clock.o
     0x000005aa   0x000005aa   0x00000002   PAD
-    0x000005ac   0x000005ac   0x00000074   Code   RO           86    .text.CLOCK_GetFRGInputClock  fsl_clock.o
-    0x00000620   0x00000620   0x000005e8   Code   RO           84    .text.CLOCK_GetFreq  fsl_clock.o
-    0x00000c08   0x00000c08   0x0000003a   Code   RO           68    .text.CLOCK_GetWdtOscFreq  fsl_clock.o
+    0x000005ac   0x000005ac   0x00000074   Code   RO          111    .text.CLOCK_GetFRGInputClock  fsl_clock.o
+    0x00000620   0x00000620   0x000005e8   Code   RO          109    .text.CLOCK_GetFreq  fsl_clock.o
+    0x00000c08   0x00000c08   0x0000003a   Code   RO           93    .text.CLOCK_GetWdtOscFreq  fsl_clock.o
     0x00000c42   0x00000c42   0x00000002   PAD
-    0x00000c44   0x00000c44   0x00000024   Code   RO           60    .text.CLOCK_SetClkDiv  fsl_clock.o
-    0x00000c68   0x00000c68   0x00000066   Code   RO           90    .text.CLOCK_SetFLASHAccessCyclesForFreq  fsl_clock.o
+    0x00000c44   0x00000c44   0x00000024   Code   RO           85    .text.CLOCK_SetClkDiv  fsl_clock.o
+    0x00000c68   0x00000c68   0x00000066   Code   RO          115    .text.CLOCK_SetFLASHAccessCyclesForFreq  fsl_clock.o
     0x00000cce   0x00000cce   0x00000002   PAD
-    0x00000cd0   0x00000cd0   0x0000008e   Code   RO           62    .text.CLOCK_SetupFROClocking  fsl_clock.o
+    0x00000cd0   0x00000cd0   0x0000008e   Code   RO           87    .text.CLOCK_SetupFROClocking  fsl_clock.o
     0x00000d5e   0x00000d5e   0x00000002   PAD
-    0x00000d60   0x00000d60   0x0000004a   Code   RO          329    .text.DbgConsole_Init  fsl_debug_console.o
+    0x00000d60   0x00000d60   0x0000004a   Code   RO          354    .text.DbgConsole_Init  fsl_debug_console.o
     0x00000daa   0x00000daa   0x00000002   PAD
-    0x00000dac   0x00000dac   0x0000042e   Code   RO          333    .text.DbgConsole_Printf  fsl_debug_console.o
+    0x00000dac   0x00000dac   0x0000042e   Code   RO          358    .text.DbgConsole_Printf  fsl_debug_console.o
     0x000011da   0x000011da   0x00000002   PAD
-    0x000011dc   0x000011dc   0x00000048   Code   RO          146    .text.FLEXCOMM0_DriverIRQHandler  fsl_flexcomm.o
-    0x00001224   0x00001224   0x00000048   Code   RO          148    .text.FLEXCOMM1_DriverIRQHandler  fsl_flexcomm.o
-    0x0000126c   0x0000126c   0x00000048   Code   RO          150    .text.FLEXCOMM2_DriverIRQHandler  fsl_flexcomm.o
-    0x000012b4   0x000012b4   0x00000048   Code   RO          152    .text.FLEXCOMM3_DriverIRQHandler  fsl_flexcomm.o
-    0x000012fc   0x000012fc   0x00000048   Code   RO          154    .text.FLEXCOMM4_DriverIRQHandler  fsl_flexcomm.o
-    0x00001344   0x00001344   0x00000048   Code   RO          156    .text.FLEXCOMM5_DriverIRQHandler  fsl_flexcomm.o
-    0x0000138c   0x0000138c   0x00000048   Code   RO          158    .text.FLEXCOMM6_DriverIRQHandler  fsl_flexcomm.o
-    0x000013d4   0x000013d4   0x00000048   Code   RO          160    .text.FLEXCOMM7_DriverIRQHandler  fsl_flexcomm.o
-    0x0000141c   0x0000141c   0x000000ac   Code   RO          142    .text.FLEXCOMM_Init  fsl_flexcomm.o
-    0x000014c8   0x000014c8   0x0000004e   Code   RO          175    .text.GPIO_PinInit  fsl_gpio.o
+    0x000011dc   0x000011dc   0x00000048   Code   RO          171    .text.FLEXCOMM0_DriverIRQHandler  fsl_flexcomm.o
+    0x00001224   0x00001224   0x00000048   Code   RO          173    .text.FLEXCOMM1_DriverIRQHandler  fsl_flexcomm.o
+    0x0000126c   0x0000126c   0x00000048   Code   RO          175    .text.FLEXCOMM2_DriverIRQHandler  fsl_flexcomm.o
+    0x000012b4   0x000012b4   0x00000048   Code   RO          177    .text.FLEXCOMM3_DriverIRQHandler  fsl_flexcomm.o
+    0x000012fc   0x000012fc   0x00000048   Code   RO          179    .text.FLEXCOMM4_DriverIRQHandler  fsl_flexcomm.o
+    0x00001344   0x00001344   0x00000048   Code   RO          181    .text.FLEXCOMM5_DriverIRQHandler  fsl_flexcomm.o
+    0x0000138c   0x0000138c   0x00000048   Code   RO          183    .text.FLEXCOMM6_DriverIRQHandler  fsl_flexcomm.o
+    0x000013d4   0x000013d4   0x00000048   Code   RO          185    .text.FLEXCOMM7_DriverIRQHandler  fsl_flexcomm.o
+    0x0000141c   0x0000141c   0x000000ac   Code   RO          167    .text.FLEXCOMM_Init  fsl_flexcomm.o
+    0x000014c8   0x000014c8   0x0000004e   Code   RO          200    .text.GPIO_PinInit  fsl_gpio.o
     0x00001516   0x00001516   0x00000002   PAD
-    0x00001518   0x00001518   0x0000002a   Code   RO          244    .text.MCMGR_Init    mcmgr.o
+    0x00001518   0x00001518   0x0000002a   Code   RO          269    .text.MCMGR_Init    mcmgr.o
     0x00001542   0x00001542   0x00000002   PAD
-    0x00001544   0x00001544   0x0000002c   Code   RO          248    .text.MCMGR_StartCore  mcmgr.o
-    0x00001570   0x00001570   0x00000020   Code   RO          254    .text.MCMGR_StopCore  mcmgr.o
-    0x00001590   0x00001590   0x00000080   Code   RO          189    .text.RESET_PeripheralReset  fsl_reset.o
-    0x00001610   0x00001610   0x0000002c   Code   RO           42    .text.SystemInit    system_lpc54114_cm4.o
-    0x0000163c   0x0000163c   0x00000002   Code   RO           44    .text.SystemInitHook  system_lpc54114_cm4.o
+    0x00001544   0x00001544   0x0000002c   Code   RO          273    .text.MCMGR_StartCore  mcmgr.o
+    0x00001570   0x00001570   0x00000020   Code   RO          279    .text.MCMGR_StopCore  mcmgr.o
+    0x00001590   0x00001590   0x00000080   Code   RO          214    .text.RESET_PeripheralReset  fsl_reset.o
+    0x00001610   0x00001610   0x0000002c   Code   RO           67    .text.SystemInit    system_lpc54114_cm4.o
+    0x0000163c   0x0000163c   0x00000002   Code   RO           69    .text.SystemInitHook  system_lpc54114_cm4.o
     0x0000163e   0x0000163e   0x00000002   PAD
-    0x00001640   0x00001640   0x00000038   Code   RO          212    .text.USART_GetDefaultConfig  fsl_usart.o
-    0x00001678   0x00001678   0x000001ac   Code   RO          206    .text.USART_Init    fsl_usart.o
-    0x00001824   0x00001824   0x00000044   Code   RO          214    .text.USART_WriteBlocking  fsl_usart.o
-    0x00001868   0x00001868   0x0000003c   Code   RO          122    .text.__aeabi_assert  fsl_common.o
-    0x000018a4   0x000018a4   0x00000180   Code   RO          304    .text.main          hello_world_core0.o
-    0x00001a24   0x00001a24   0x00000004   Code   RO          288    .text.mcmgr_get_core_property_lpc54114  mcmgr_internal_core_api_lpc54114.o
-    0x00001a28   0x00001a28   0x00000004   Code   RO          274    .text.mcmgr_get_current_core_lpc54114  mcmgr_internal_core_api_lpc54114.o
-    0x00001a2c   0x00001a2c   0x00000020   Code   RO          282    .text.mcmgr_get_startup_data_lpc54114  mcmgr_internal_core_api_lpc54114.o
-    0x00001a4c   0x00001a4c   0x0000001a   Code   RO          276    .text.mcmgr_init_lpc54114  mcmgr_internal_core_api_lpc54114.o
-    0x00001a66   0x00001a66   0x00000002   PAD
-    0x00001a68   0x00001a68   0x00000004   Code   RO          278    .text.mcmgr_load_app_lpc54114  mcmgr_internal_core_api_lpc54114.o
-    0x00001a6c   0x00001a6c   0x00000018   Code   RO          284    .text.mcmgr_signal_ready_lpc54114  mcmgr_internal_core_api_lpc54114.o
-    0x00001a84   0x00001a84   0x00000062   Code   RO          280    .text.mcmgr_start_core_lpc54114  mcmgr_internal_core_api_lpc54114.o
-    0x00001ae6   0x00001ae6   0x00000002   PAD
-    0x00001ae8   0x00001ae8   0x00000026   Code   RO          286    .text.mcmgr_stop_core_lpc54114  mcmgr_internal_core_api_lpc54114.o
-    0x00001b0e   0x00001b0e   0x00000002   PAD
-    0x00001b10   0x00001b10   0x0000012c   Code   RO          364    i.POWER_SetVoltageForFreq  keil_lib_power.lib(fsl_power_lib.o)
-    0x00001c3c   0x00001c3c   0x00000014   Code   RO          366    i.POWER_setVdLevel  keil_lib_power.lib(fsl_power_lib.o)
-    0x00001c50   0x00001c50   0x0000000e   Code   RO          416    i.__scatterload_copy  mc_w.l(handlers.o)
-    0x00001c5e   0x00001c5e   0x00000002   Code   RO          417    i.__scatterload_null  mc_w.l(handlers.o)
-    0x00001c60   0x00001c60   0x0000000e   Code   RO          418    i.__scatterload_zeroinit  mc_w.l(handlers.o)
-    0x00001c6e   0x00001c6e   0x00000020   Data   RO          112    .rodata.cst32       fsl_clock.o
-    0x00001c8e   0x00001c8e   0x00000002   PAD
-    0x00001c90   0x00001c90   0x00000020   Data   RO          163    .rodata.cst32       fsl_flexcomm.o
-    0x00001cb0   0x00001cb0   0x00000010   Data   RO          291    .rodata.g_mcmgrSystem  mcmgr_internal_core_api_lpc54114.o
-    0x00001cc0   0x00001cc0   0x00000050   Data   RO          290    .rodata.s_mcmgrCores  mcmgr_internal_core_api_lpc54114.o
-    0x00001d10   0x00001d10   0x00000010   Data   RO          293    .rodata.s_mcmgrMemRegs  mcmgr_internal_core_api_lpc54114.o
-    0x00001d20   0x00001d20   0x0000001d   Data   RO          164    .rodata.str1.1      fsl_flexcomm.o
-    0x00001d3d   0x00001d3d   0x00000021   Data   RO          191    .rodata.str1.1      fsl_reset.o
-    0x00001d5e   0x00001d5e   0x0000010a   Data   RO          235    .rodata.str1.1      fsl_usart.o
-    0x00001e68   0x00001e68   0x0000000f   Data   RO          292    .rodata.str1.1      mcmgr_internal_core_api_lpc54114.o
-    0x00001e77   0x00001e77   0x00000082   Data   RO          308    .rodata.str1.1      hello_world_core0.o
-    0x00001ef9   0x00001ef9   0x00000003   PAD
-    0x00001efc   0x00001efc   0x00000020   Data   RO          415    Region$$Table       anon$$obj.o
+    0x00001640   0x00001640   0x00000038   Code   RO          237    .text.USART_GetDefaultConfig  fsl_usart.o
+    0x00001678   0x00001678   0x000001ac   Code   RO          231    .text.USART_Init    fsl_usart.o
+    0x00001824   0x00001824   0x00000044   Code   RO          239    .text.USART_WriteBlocking  fsl_usart.o
+    0x00001868   0x00001868   0x0000003c   Code   RO          147    .text.__aeabi_assert  fsl_common.o
+    0x000018a4   0x000018a4   0x00000184   Code   RO          329    .text.main          hello_world_core0.o
+    0x00001a28   0x00001a28   0x00000004   Code   RO          313    .text.mcmgr_get_core_property_lpc54114  mcmgr_internal_core_api_lpc54114.o
+    0x00001a2c   0x00001a2c   0x00000004   Code   RO          299    .text.mcmgr_get_current_core_lpc54114  mcmgr_internal_core_api_lpc54114.o
+    0x00001a30   0x00001a30   0x00000020   Code   RO          307    .text.mcmgr_get_startup_data_lpc54114  mcmgr_internal_core_api_lpc54114.o
+    0x00001a50   0x00001a50   0x0000001a   Code   RO          301    .text.mcmgr_init_lpc54114  mcmgr_internal_core_api_lpc54114.o
+    0x00001a6a   0x00001a6a   0x00000002   PAD
+    0x00001a6c   0x00001a6c   0x00000004   Code   RO          303    .text.mcmgr_load_app_lpc54114  mcmgr_internal_core_api_lpc54114.o
+    0x00001a70   0x00001a70   0x00000018   Code   RO          309    .text.mcmgr_signal_ready_lpc54114  mcmgr_internal_core_api_lpc54114.o
+    0x00001a88   0x00001a88   0x00000062   Code   RO          305    .text.mcmgr_start_core_lpc54114  mcmgr_internal_core_api_lpc54114.o
+    0x00001aea   0x00001aea   0x00000002   PAD
+    0x00001aec   0x00001aec   0x00000026   Code   RO          311    .text.mcmgr_stop_core_lpc54114  mcmgr_internal_core_api_lpc54114.o
+    0x00001b12   0x00001b12   0x00000002   PAD
+    0x00001b14   0x00001b14   0x0000012c   Code   RO          389    i.POWER_SetVoltageForFreq  keil_lib_power.lib(fsl_power_lib.o)
+    0x00001c40   0x00001c40   0x00000014   Code   RO          391    i.POWER_setVdLevel  keil_lib_power.lib(fsl_power_lib.o)
+    0x00001c54   0x00001c54   0x0000000e   Code   RO          441    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x00001c62   0x00001c62   0x00000002   Code   RO          442    i.__scatterload_null  mc_w.l(handlers.o)
+    0x00001c64   0x00001c64   0x0000000e   Code   RO          443    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x00001c72   0x00001c72   0x00000020   Data   RO          137    .rodata.cst32       fsl_clock.o
+    0x00001c92   0x00001c92   0x00000002   PAD
+    0x00001c94   0x00001c94   0x00000020   Data   RO          188    .rodata.cst32       fsl_flexcomm.o
+    0x00001cb4   0x00001cb4   0x00000010   Data   RO          316    .rodata.g_mcmgrSystem  mcmgr_internal_core_api_lpc54114.o
+    0x00001cc4   0x00001cc4   0x00000050   Data   RO          315    .rodata.s_mcmgrCores  mcmgr_internal_core_api_lpc54114.o
+    0x00001d14   0x00001d14   0x00000010   Data   RO          318    .rodata.s_mcmgrMemRegs  mcmgr_internal_core_api_lpc54114.o
+    0x00001d24   0x00001d24   0x0000001d   Data   RO          189    .rodata.str1.1      fsl_flexcomm.o
+    0x00001d41   0x00001d41   0x00000021   Data   RO          216    .rodata.str1.1      fsl_reset.o
+    0x00001d62   0x00001d62   0x0000010a   Data   RO          260    .rodata.str1.1      fsl_usart.o
+    0x00001e6c   0x00001e6c   0x0000000f   Data   RO          317    .rodata.str1.1      mcmgr_internal_core_api_lpc54114.o
+    0x00001e7b   0x00001e7b   0x00000082   Data   RO          333    .rodata.str1.1      hello_world_core0.o
+    0x00001efd   0x00001efd   0x00000003   PAD
+    0x00001f00   0x00001f00   0x00000020   Data   RO          440    Region$$Table       anon$$obj.o
 
 
-    Execution Region ARM_LIB_STACK (Exec base: 0x04007c00, Load base: 0x00001f20, Size: 0x00000400, Max: 0x00000400, ABSOLUTE)
+    Execution Region ARM_LIB_STACK (Exec base: 0x04007c00, Load base: 0x00001f24, Size: 0x00000400, Max: 0x00000400, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x04007c00        -       0x00000400   Zero   RW            3    ARM_LIB_STACK.bss   anon$$obj.o
 
 
-    Execution Region RW_m_data (Exec base: 0x20000000, Load base: 0x00001f1c, Size: 0x00000054, Max: 0x0000e800, ABSOLUTE)
+    Execution Region RW_m_data (Exec base: 0x20000000, Load base: 0x00001f20, Size: 0x00000054, Max: 0x0000e800, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x00001f1c   0x00000004   Data   RW           48    .data.SystemCoreClock  system_lpc54114_cm4.o
-    0x20000004        -       0x00000004   Zero   RW          110    .bss.g_I2S_Mclk_Freq  fsl_clock.o
-    0x20000008        -       0x00000004   Zero   RW          113    .bss.s_Pll_Freq     fsl_clock.o
-    0x2000000c        -       0x00000001   Zero   RW          345    .bss.s_debugConsole.0  fsl_debug_console.o
-    0x2000000d   0x00001f20   0x00000003   PAD
-    0x20000010        -       0x00000004   Zero   RW          346    .bss.s_debugConsole.1  fsl_debug_console.o
-    0x20000014        -       0x00000020   Zero   RW          166    .bss.s_flexcommHandle  fsl_flexcomm.o
-    0x20000034        -       0x00000020   Zero   RW          165    .bss.s_flexcommIrqHandler  fsl_flexcomm.o
+    0x20000000   0x00001f20   0x00000004   Data   RW           73    .data.SystemCoreClock  system_lpc54114_cm4.o
+    0x20000004        -       0x00000004   Zero   RW          135    .bss.g_I2S_Mclk_Freq  fsl_clock.o
+    0x20000008        -       0x00000004   Zero   RW          138    .bss.s_Pll_Freq     fsl_clock.o
+    0x2000000c        -       0x00000001   Zero   RW          370    .bss.s_debugConsole.0  fsl_debug_console.o
+    0x2000000d   0x00001f24   0x00000003   PAD
+    0x20000010        -       0x00000004   Zero   RW          371    .bss.s_debugConsole.1  fsl_debug_console.o
+    0x20000014        -       0x00000020   Zero   RW          191    .bss.s_flexcommHandle  fsl_flexcomm.o
+    0x20000034        -       0x00000020   Zero   RW          190    .bss.s_flexcommIrqHandler  fsl_flexcomm.o
 
 
-    Execution Region ARM_LIB_HEAP (Exec base: 0x20000054, Load base: 0x00001f20, Size: 0x00000400, Max: 0x00000400, ABSOLUTE)
+    Execution Region ARM_LIB_HEAP (Exec base: 0x20000054, Load base: 0x00001f24, Size: 0x00000400, Max: 0x00000400, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x20000054        -       0x00000400   Zero   RW            2    ARM_LIB_HEAP.bss    anon$$obj.o
 
 
-    Execution Region RPMSG_SH_MEM (Exec base: 0x20026800, Load base: 0x00001f20, Size: 0x00000000, Max: 0x00001800, ABSOLUTE, UNINIT)
+    Execution Region RPMSG_SH_MEM (Exec base: 0x20026800, Load base: 0x00001f24, Size: 0x00000000, Max: 0x00001800, ABSOLUTE, UNINIT)
 
     **** No section assigned to this execution region ****
 
 
 
-  Load Region LR_CORE1_IMAGE (Base: 0x00030000, Size: 0x00000aac, Max: 0xffffffff, ABSOLUTE)
+  Load Region LR_CORE1_IMAGE (Base: 0x00030000, Size: 0x00000b18, Max: 0xffffffff, ABSOLUTE)
 
-    Execution Region CORE1_REGION (Exec base: 0x00030000, Load base: 0x00030000, Size: 0x00000aac, Max: 0x00010000, ABSOLUTE)
+    Execution Region CORE1_REGION (Exec base: 0x00030000, Load base: 0x00030000, Size: 0x00000b18, Max: 0x00010000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x00030000   0x00030000   0x00000aac   Data   RO          317    M0CODE              incbin.o
+    0x00030000   0x00030000   0x00000b18   Data   RO          342    M0CODE              incbin.o
 
 
 ==============================================================================
@@ -1058,7 +1097,7 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-       100         44          0          0          0       3149   board.o
+       100         44          0          0          0       5824   board.o
         84          0          0          0          0       7809   clock_config.o
       2248         40         32          0          8      32767   fsl_clock.o
         60         44          0          0          0       6841   fsl_common.o
@@ -1067,8 +1106,8 @@ Image component sizes
         78          0          0          0          0       1984   fsl_gpio.o
        128          0         33          0          0       6706   fsl_reset.o
        552         76        266          0          0      16920   fsl_usart.o
-       384        136        130          0          0       5721   hello_world_core0.o
-         0          0       2732          0          0          0   incbin.o
+       388        136        130          0          0       5759   hello_world_core0.o
+         0          0       2840          0          0          0   incbin.o
        118          0          0          0          0       3966   mcmgr.o
        230          0        127          0          0      10767   mcmgr_internal_core_api_lpc54114.o
         34          0          0          0          0       6565   pin_mux.o
@@ -1076,7 +1115,7 @@ Image component sizes
         46          0          0          4          0       7386   system_lpc54114_cm4.o
 
     ----------------------------------------------------------------------
-      6424        868       3642          4       2128     138969   Object Totals
+      6428        868       3750          4       2128     141682   Object Totals
          0          0         32          0       2048          0   (incl. Generated)
         26          0          5          0          3          0   (incl. Padding)
 
@@ -1122,15 +1161,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      7054        932       3642          4       2128     139389   Grand Totals
-      7054        932       3642          4       2128     139389   ELF Image Totals
-      7054        932       3642          4          0          0   ROM Totals
+      7058        932       3750          4       2128     142102   Grand Totals
+      7058        932       3750          4       2128     142102   ELF Image Totals
+      7058        932       3750          4          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                10696 (  10.45kB)
+    Total RO  Size (Code + RO Data)                10808 (  10.55kB)
     Total RW  Size (RW Data + ZI Data)              2132 (   2.08kB)
-    Total ROM Size (Code + RO Data + RW Data)      10700 (  10.45kB)
+    Total ROM Size (Code + RO Data + RW Data)      10812 (  10.56kB)
 
 ==============================================================================
 

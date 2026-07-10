@@ -3,3 +3,7 @@
 *.uvguix.*
 *.o
 *.d
+hello_world_cm4/debug
+hello_world_cm4/release
+hello_world_cm0plus/debug
+hello_world_cm0plus/release

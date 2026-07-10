@@ -118,8 +118,8 @@ int main(void)
     /* Print the initial banner from Primary core */
     PRINTF("\r\nHello World from the Primary Core!\r\n\n");
 
-    PRINTF("Press the SW1 button to Stop Secondary core.\r\n");
-    PRINTF("Press the SW2 button to Start Secondary core.\r\n");
+    PRINTF("Press the %s to Stop Secondary core.\r\n", BOARD_SW1_NAME);
+    PRINTF("Press the %s button to Start Secondary core.\r\n", BOARD_SW2_NAME);
 
     while (1)
     {

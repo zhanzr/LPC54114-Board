@@ -372,7 +372,7 @@
             <TextAddressRange>0x00000000</TextAddressRange>
             <DataAddressRange>0x20000000</DataAddressRange>
             <pXoBase></pXoBase>
-            <ScatterFile>LPC54114J256_cm4.scf</ScatterFile>
+            <ScatterFile>.\scatter\LPC54114J256_cm4.sct</ScatterFile>
             <IncludeLibs></IncludeLibs>
             <IncludeLibsPath></IncludeLibsPath>
             <Misc>keil_lib_power.lib
@@ -438,19 +438,9 @@ drivers/keil_lib_power.lib
               <FilePath>CMSIS/arm_math.h</FilePath>
             </File>
             <File>
-              <FileName>cmsis_armcc.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/cmsis_armcc.h</FilePath>
-            </File>
-            <File>
               <FileName>cmsis_armcc_V6.h</FileName>
               <FileType>5</FileType>
               <FilePath>CMSIS/cmsis_armcc_V6.h</FilePath>
-            </File>
-            <File>
-              <FileName>cmsis_gcc.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/cmsis_gcc.h</FilePath>
             </File>
             <File>
               <FileName>core_cm0plus.h</FileName>
@@ -1198,19 +1188,9 @@ drivers/keil_lib_power.lib
               <FilePath>CMSIS/arm_math.h</FilePath>
             </File>
             <File>
-              <FileName>cmsis_armcc.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/cmsis_armcc.h</FilePath>
-            </File>
-            <File>
               <FileName>cmsis_armcc_V6.h</FileName>
               <FileType>5</FileType>
               <FilePath>CMSIS/cmsis_armcc_V6.h</FilePath>
-            </File>
-            <File>
-              <FileName>cmsis_gcc.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/cmsis_gcc.h</FilePath>
             </File>
             <File>
               <FileName>core_cm0plus.h</FileName>
@@ -1533,5 +1513,14 @@ drivers/keil_lib_power.lib
     <components/>
     <files/>
   </RTE>
+
+  <LayerInfo>
+    <Layers>
+      <Layer>
+        <LayName>hello_world_cm4</LayName>
+        <LayPrjMark>1</LayPrjMark>
+      </Layer>
+    </Layers>
+  </LayerInfo>
 
 </Project>

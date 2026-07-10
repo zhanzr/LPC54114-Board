@@ -37,8 +37,6 @@
 /*******************************************************************************
  * Definitions
  ******************************************************************************/
-#define LED_INIT() GPIO_PinInit(GPIO, BOARD_LED_RED_GPIO_PORT, BOARD_LED_RED_GPIO_PIN, &led_config);
-#define LED_TOGGLE() GPIO_TogglePinsOutput(GPIO, BOARD_LED_RED_GPIO_PORT, 1u << BOARD_LED_RED_GPIO_PIN);
 
 /*******************************************************************************
  * Prototypes
@@ -63,14 +61,8 @@ void delay(void)
 /*!
  * @brief Main function
  */
-int main(void)
-{
+int main(void) {
     uint32_t startupData, i;
-
-    /* Define the init structure for the output LED pin*/
-    gpio_pin_config_t led_config = {
-        kGPIO_DigitalOutput, 0,
-    };
 
     /* Initialize MCMGR before calling its API */
     MCMGR_Init();
@@ -87,16 +79,20 @@ int main(void)
     /* enable clock for GPIO */
     CLOCK_EnableClock(kCLOCK_Gpio0);
     CLOCK_EnableClock(kCLOCK_Gpio1);
+	
     BOARD_InitPins_Core1();
     /* Configure LED */
-    LED_INIT();
+    LED_RED_INIT();
+    LED_GREEN_INIT();
+    LED_BLUE_INIT();
 
     /* Signal the other core we are ready */
     MCMGR_SignalReady(kMCMGR_Core1);
 
-    while (1)
-    {
+    while (1) {
         delay();
-        LED_TOGGLE();
+        LED_RED_TOGGLE();
+        LED_GREEN_TOGGLE();
+        LED_BLUE_TOGGLE();
     }
 }

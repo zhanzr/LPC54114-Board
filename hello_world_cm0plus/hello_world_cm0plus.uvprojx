@@ -372,7 +372,7 @@
             <TextAddressRange>0x00000000</TextAddressRange>
             <DataAddressRange>0x20000000</DataAddressRange>
             <pXoBase></pXoBase>
-            <ScatterFile>LPC54114J256_cm0plus.scf</ScatterFile>
+            <ScatterFile>.\scatter\LPC54114J256_cm0plus.sct</ScatterFile>
             <IncludeLibs></IncludeLibs>
             <IncludeLibsPath></IncludeLibsPath>
             <Misc>drivers/keil_lib_power_m0.lib
@@ -438,19 +438,9 @@ keil_lib_power_m0.lib
               <FilePath>CMSIS/arm_math.h</FilePath>
             </File>
             <File>
-              <FileName>cmsis_armcc.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/cmsis_armcc.h</FilePath>
-            </File>
-            <File>
               <FileName>cmsis_armcc_V6.h</FileName>
               <FileType>5</FileType>
               <FilePath>CMSIS/cmsis_armcc_V6.h</FilePath>
-            </File>
-            <File>
-              <FileName>cmsis_gcc.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/cmsis_gcc.h</FilePath>
             </File>
             <File>
               <FileName>core_cm0plus.h</FileName>
@@ -756,6 +746,16 @@ keil_lib_power_m0.lib
               <FileName>fsl_debug_console.h</FileName>
               <FileType>5</FileType>
               <FilePath>utilities/fsl_debug_console.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>scatter</GroupName>
+          <Files>
+            <File>
+              <FileName>LPC54114J256_cm0plus.sct</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\scatter\LPC54114J256_cm0plus.sct</FilePath>
             </File>
           </Files>
         </Group>
@@ -1193,19 +1193,9 @@ keil_lib_power_m0.lib
               <FilePath>CMSIS/arm_math.h</FilePath>
             </File>
             <File>
-              <FileName>cmsis_armcc.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/cmsis_armcc.h</FilePath>
-            </File>
-            <File>
               <FileName>cmsis_armcc_V6.h</FileName>
               <FileType>5</FileType>
               <FilePath>CMSIS/cmsis_armcc_V6.h</FilePath>
-            </File>
-            <File>
-              <FileName>cmsis_gcc.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/cmsis_gcc.h</FilePath>
             </File>
             <File>
               <FileName>core_cm0plus.h</FileName>
@@ -1514,6 +1504,16 @@ keil_lib_power_m0.lib
             </File>
           </Files>
         </Group>
+        <Group>
+          <GroupName>scatter</GroupName>
+          <Files>
+            <File>
+              <FileName>LPC54114J256_cm0plus.sct</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\scatter\LPC54114J256_cm0plus.sct</FilePath>
+            </File>
+          </Files>
+        </Group>
       </Groups>
     </Target>
   </Targets>
@@ -1523,5 +1523,14 @@ keil_lib_power_m0.lib
     <components/>
     <files/>
   </RTE>
+
+  <LayerInfo>
+    <Layers>
+      <Layer>
+        <LayName>hello_world_cm0plus</LayName>
+        <LayPrjMark>1</LayPrjMark>
+      </Layer>
+    </Layers>
+  </LayerInfo>
 
 </Project>
