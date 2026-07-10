@@ -315,7 +315,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>0</interw>
-            <Optim>2</Optim>
+            <Optim>7</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>1</OneElfS>
@@ -399,6 +399,11 @@
               <FileName>pin_mux.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\common\board\pin_mux.c</FilePath>
+            </File>
+            <File>
+              <FileName>led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\board\led.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -919,6 +924,11 @@ keil_lib_power_m0.lib
               <FileName>pin_mux.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\common\board\pin_mux.c</FilePath>
+            </File>
+            <File>
+              <FileName>led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\board\led.c</FilePath>
             </File>
           </Files>
         </Group>

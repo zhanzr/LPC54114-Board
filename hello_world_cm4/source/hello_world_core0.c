@@ -28,6 +28,8 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+#include <stdio.h>
+
 #include "fsl_debug_console.h"
 #include "fsl_gpio.h"
 #include "board.h"
@@ -35,6 +37,8 @@
 
 #include "fsl_common.h"
 #include "pin_mux.h"
+
+#include "app_pct2075.h"
 /*******************************************************************************
  * Definitions
  ******************************************************************************/
@@ -50,6 +54,7 @@ extern unsigned char core1_image_start[];
 #define CORE1_IMAGE_START core1_image_start
 #endif
 
+volatile float fPCTValue;
 /*******************************************************************************
  * Prototypes
  ******************************************************************************/
@@ -90,18 +95,23 @@ int main(void)
 {
     /* Define the init structure for the switches*/
     gpio_pin_config_t sw_config = {kGPIO_DigitalInput, 0};
+		uint8_t ret;
 
     /* Init board hardware.*/
     /* attach 12 MHz clock to FLEXCOMM0 (debug console) */
     CLOCK_AttachClk(kFRO12M_to_FLEXCOMM0);
 
+		CLOCK_EnableClock(kCLOCK_InputMux);
+		CLOCK_EnableClock(kCLOCK_Iocon);
     BOARD_InitPins_Core0();
-    BOARD_BootClockFROHF48M();
+    BOARD_BootClockFROHF96M();
     BOARD_InitDebugConsole();
 
     /* Init switches */
     GPIO_PinInit(BOARD_SW1_GPIO, BOARD_SW1_GPIO_PORT, BOARD_SW1_GPIO_PIN, &sw_config);
     GPIO_PinInit(BOARD_SW2_GPIO, BOARD_SW2_GPIO_PORT, BOARD_SW2_GPIO_PIN, &sw_config);
+
+		pct2075_i2c_init();
 
 		copy_core1_image_to_ram();
 
@@ -109,7 +119,7 @@ int main(void)
     MCMGR_Init();
 
     /* Boot Secondary core application */
-    PRINTF("Starting Secondary core.\n");
+    PRINTF("Starting Secondary core. %u %08X\n", SystemCoreClock, SCB->CPUID);
     MCMGR_StartCore(kMCMGR_Core1, CORE1_BOOT_ADDRESS, 1, kMCMGR_Start_Synchronous);
 
     /* Print the initial banner from Primary core */
@@ -134,6 +144,16 @@ int main(void)
             PRINTF("Started Secondary core.\n");
             delay();
         }
+				
+				delay();
+				delay();
+				ret = pct2075_i2c_read((float *)&fPCTValue);
+				if(fPCTValue>=0) {
+					PRINTF("Temp: +%d.%d\r\n", (int)(fPCTValue*100)/100, (int)(fPCTValue*100)%100);
+				} else {
+					PRINTF("Temp: -%d.%d\r\n", (int)((0-fPCTValue)*100)/100, (int)((0-fPCTValue)*100)%100);
+				}				
+				PRINTF("CM %u FPU_USED:%u %08X %08X\n", __CORTEX_M, __FPU_USED, (uint32_t)main, (uint32_t)&Image$$CORE1_REGION$$Length);
     }
 }
 

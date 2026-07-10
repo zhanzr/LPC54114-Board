@@ -191,7 +191,7 @@
             <hadIRAM2>1</hadIRAM2>
             <hadIROM2>0</hadIROM2>
             <StupSel>8</StupSel>
-            <useUlib>1</useUlib>
+            <useUlib>0</useUlib>
             <EndSel>0</EndSel>
             <uLtcg>0</uLtcg>
             <nSecure>0</nSecure>
@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define>DEBUG, CPU_LPC54114J256BD64_cm4</Define>
               <Undefine></Undefine>
-              <IncludePath>..\common\CMSIS;..\common\board;..\common\drivers;..\common\mcmgr;..\common\utilities;source</IncludePath>
+              <IncludePath>..\common\CMSIS;..\common\board;..\common\drivers;..\common\mcmgr;..\common\utilities;..\common\ext_drv;source</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -465,6 +465,21 @@
               <FileType>4</FileType>
               <FilePath>$TC_ROOT$\..\..\LPC54114-Board\common\drivers\keil_lib_power.lib</FilePath>
             </File>
+            <File>
+              <FileName>fsl_i2c.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\drivers\fsl_i2c.c</FilePath>
+            </File>
+            <File>
+              <FileName>fsl_i2c_dma.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\drivers\fsl_i2c_dma.c</FilePath>
+            </File>
+            <File>
+              <FileName>fsl_dma.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\drivers\fsl_dma.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -524,6 +539,16 @@
               <FileName>LPC54114J256_cm4.sct</FileName>
               <FileType>5</FileType>
               <FilePath>.\scatter\LPC54114J256_cm4.sct</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>ext_drv</GroupName>
+          <Files>
+            <File>
+              <FileName>app_pct2075.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\ext_drv\app_pct2075.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -990,6 +1015,21 @@ drivers/keil_lib_power.lib
               <FileType>4</FileType>
               <FilePath>$TC_ROOT$\..\..\LPC54114-Board\common\drivers\keil_lib_power.lib</FilePath>
             </File>
+            <File>
+              <FileName>fsl_i2c.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\drivers\fsl_i2c.c</FilePath>
+            </File>
+            <File>
+              <FileName>fsl_i2c_dma.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\drivers\fsl_i2c_dma.c</FilePath>
+            </File>
+            <File>
+              <FileName>fsl_dma.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\drivers\fsl_dma.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -1049,6 +1089,16 @@ drivers/keil_lib_power.lib
               <FileName>LPC54114J256_cm4.sct</FileName>
               <FileType>5</FileType>
               <FilePath>.\scatter\LPC54114J256_cm4.sct</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>ext_drv</GroupName>
+          <Files>
+            <File>
+              <FileName>app_pct2075.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\ext_drv\app_pct2075.c</FilePath>
             </File>
           </Files>
         </Group>

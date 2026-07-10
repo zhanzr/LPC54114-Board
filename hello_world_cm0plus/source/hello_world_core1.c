@@ -27,7 +27,7 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
+#include "led.h"
 #include "board.h"
 #include "mcmgr.h"
 
@@ -92,7 +92,8 @@ int main(void) {
         delay();
         LED_RED_TOGGLE();
         delay();
-//        LED_GREEN_TOGGLE();
+        LED_GREEN_TOGGLE();
+				delay();
         LED_BLUE_TOGGLE();
     }
 }
