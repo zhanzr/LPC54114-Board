@@ -52,8 +52,7 @@
 void delay(void)
 {
     volatile uint32_t i = 0;
-    for (i = 0; i < 1000000; ++i)
-    {
+    for (i = 0; i < 1000000; ++i) {
         __asm("NOP"); /* delay */
     }
 }
@@ -92,7 +91,8 @@ int main(void) {
     while (1) {
         delay();
         LED_RED_TOGGLE();
-        LED_GREEN_TOGGLE();
-//        LED_BLUE_TOGGLE();
+        delay();
+//        LED_GREEN_TOGGLE();
+        LED_BLUE_TOGGLE();
     }
 }

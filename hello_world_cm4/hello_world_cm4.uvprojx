@@ -339,9 +339,9 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>DEBUG, CORE1_IMAGE_COPY_TO_RAM, CPU_LPC54114J256BD64_cm4</Define>
+              <Define>DEBUG, CPU_LPC54114J256BD64_cm4</Define>
               <Undefine></Undefine>
-              <IncludePath>CMSIS;board;doc;drivers;mcmgr;source;startup;utilities</IncludePath>
+              <IncludePath>..\common\CMSIS;..\common\board;..\common\drivers;..\common\mcmgr;..\common\utilities;source</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -375,9 +375,7 @@
             <ScatterFile>.\scatter\LPC54114J256_cm4.sct</ScatterFile>
             <IncludeLibs></IncludeLibs>
             <IncludeLibsPath></IncludeLibsPath>
-            <Misc>keil_lib_power.lib
-drivers/keil_lib_power.lib
---remove</Misc>
+            <Misc></Misc>
             <LinkerInputFile></LinkerInputFile>
             <DisabledWarnings>6314</DisabledWarnings>
           </LDads>
@@ -390,32 +388,17 @@ drivers/keil_lib_power.lib
             <File>
               <FileName>board.c</FileName>
               <FileType>1</FileType>
-              <FilePath>board/board.c</FilePath>
-            </File>
-            <File>
-              <FileName>board.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>board/board.h</FilePath>
+              <FilePath>..\common\board\board.c</FilePath>
             </File>
             <File>
               <FileName>clock_config.c</FileName>
               <FileType>1</FileType>
-              <FilePath>board/clock_config.c</FilePath>
-            </File>
-            <File>
-              <FileName>clock_config.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>board/clock_config.h</FilePath>
+              <FilePath>..\common\board\clock_config.c</FilePath>
             </File>
             <File>
               <FileName>pin_mux.c</FileName>
               <FileType>1</FileType>
-              <FilePath>board/pin_mux.c</FilePath>
-            </File>
-            <File>
-              <FileName>pin_mux.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>board/pin_mux.h</FilePath>
+              <FilePath>..\common\board\pin_mux.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -423,74 +406,9 @@ drivers/keil_lib_power.lib
           <GroupName>CMSIS</GroupName>
           <Files>
             <File>
-              <FileName>arm_common_tables.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/arm_common_tables.h</FilePath>
-            </File>
-            <File>
-              <FileName>arm_const_structs.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/arm_const_structs.h</FilePath>
-            </File>
-            <File>
-              <FileName>arm_math.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/arm_math.h</FilePath>
-            </File>
-            <File>
-              <FileName>cmsis_armcc_V6.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/cmsis_armcc_V6.h</FilePath>
-            </File>
-            <File>
-              <FileName>core_cm0plus.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/core_cm0plus.h</FilePath>
-            </File>
-            <File>
-              <FileName>core_cm4.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/core_cm4.h</FilePath>
-            </File>
-            <File>
-              <FileName>core_cmFunc.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/core_cmFunc.h</FilePath>
-            </File>
-            <File>
-              <FileName>core_cmInstr.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/core_cmInstr.h</FilePath>
-            </File>
-            <File>
-              <FileName>core_cmSimd.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/core_cmSimd.h</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_device_registers.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/fsl_device_registers.h</FilePath>
-            </File>
-            <File>
-              <FileName>LPC54114_cm4.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/LPC54114_cm4.h</FilePath>
-            </File>
-            <File>
-              <FileName>LPC54114_cm4_features.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/LPC54114_cm4_features.h</FilePath>
-            </File>
-            <File>
               <FileName>system_LPC54114_cm4.c</FileName>
               <FileType>1</FileType>
-              <FilePath>CMSIS/system_LPC54114_cm4.c</FilePath>
-            </File>
-            <File>
-              <FileName>system_LPC54114_cm4.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/system_LPC54114_cm4.h</FilePath>
+              <FilePath>..\common\CMSIS\system_LPC54114_cm4.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -498,9 +416,9 @@ drivers/keil_lib_power.lib
           <GroupName>doc</GroupName>
           <Files>
             <File>
-              <FileName>readme.txt</FileName>
+              <FileName>README.md</FileName>
               <FileType>5</FileType>
-              <FilePath>doc/readme.txt</FilePath>
+              <FilePath>..\README.md</FilePath>
             </File>
           </Files>
         </Group>
@@ -510,172 +428,42 @@ drivers/keil_lib_power.lib
             <File>
               <FileName>fsl_clock.c</FileName>
               <FileType>1</FileType>
-              <FilePath>drivers/fsl_clock.c</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_clock.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_clock.h</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_common.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>drivers/fsl_common.c</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_common.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_common.h</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_flexcomm.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>drivers/fsl_flexcomm.c</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_flexcomm.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_flexcomm.h</FilePath>
+              <FilePath>..\common\drivers\fsl_clock.c</FilePath>
             </File>
             <File>
               <FileName>fsl_gpio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>drivers/fsl_gpio.c</FilePath>
+              <FilePath>..\common\drivers\fsl_gpio.c</FilePath>
             </File>
             <File>
-              <FileName>fsl_gpio.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_gpio.h</FilePath>
+              <FileName>fsl_common.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\drivers\fsl_common.c</FilePath>
             </File>
             <File>
-              <FileName>fsl_iocon.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_iocon.h</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_mailbox.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_mailbox.h</FilePath>
+              <FileName>fsl_flexcomm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\drivers\fsl_flexcomm.c</FilePath>
             </File>
             <File>
               <FileName>fsl_power.c</FileName>
               <FileType>1</FileType>
-              <FilePath>drivers/fsl_power.c</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_power.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_power.h</FilePath>
+              <FilePath>..\common\drivers\fsl_power.c</FilePath>
             </File>
             <File>
               <FileName>fsl_reset.c</FileName>
               <FileType>1</FileType>
-              <FilePath>drivers/fsl_reset.c</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_reset.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_reset.h</FilePath>
+              <FilePath>..\common\drivers\fsl_reset.c</FilePath>
             </File>
             <File>
               <FileName>fsl_usart.c</FileName>
               <FileType>1</FileType>
-              <FilePath>drivers/fsl_usart.c</FilePath>
+              <FilePath>..\common\drivers\fsl_usart.c</FilePath>
             </File>
             <File>
-              <FileName>fsl_usart.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_usart.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>mcmgr/doc</GroupName>
-          <Files>
-            <File>
-              <FileName>dir_68267d1309a1af8e8297ef4c3efbcdba.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/dir_68267d1309a1af8e8297ef4c3efbcdba.html</FilePath>
-            </File>
-            <File>
-              <FileName>group__mcmgr.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/group__mcmgr.html</FilePath>
-            </File>
-            <File>
-              <FileName>index.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/index.html</FilePath>
-            </File>
-            <File>
-              <FileName>mcmgr_8h_source.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/mcmgr_8h_source.html</FilePath>
-            </File>
-            <File>
-              <FileName>modules.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/modules.html</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>mcmgr/doc/search</GroupName>
-          <Files>
-            <File>
-              <FileName>all_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/all_0.html</FilePath>
-            </File>
-            <File>
-              <FileName>all_1.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/all_1.html</FilePath>
-            </File>
-            <File>
-              <FileName>all_2.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/all_2.html</FilePath>
-            </File>
-            <File>
-              <FileName>enums_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/enums_0.html</FilePath>
-            </File>
-            <File>
-              <FileName>enums_1.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/enums_1.html</FilePath>
-            </File>
-            <File>
-              <FileName>enumvalues_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/enumvalues_0.html</FilePath>
-            </File>
-            <File>
-              <FileName>functions_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/functions_0.html</FilePath>
-            </File>
-            <File>
-              <FileName>groups_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/groups_0.html</FilePath>
-            </File>
-            <File>
-              <FileName>nomatches.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/nomatches.html</FilePath>
-            </File>
-            <File>
-              <FileName>pages_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/pages_0.html</FilePath>
-            </File>
-            <File>
-              <FileName>typedefs_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/typedefs_0.html</FilePath>
+              <FileName>..\..\LPC54114-Board\common\drivers\keil_lib_power.lib</FileName>
+              <FileType>4</FileType>
+              <FilePath>$TC_ROOT$\..\..\LPC54114-Board\common\drivers\keil_lib_power.lib</FilePath>
             </File>
           </Files>
         </Group>
@@ -685,32 +473,12 @@ drivers/keil_lib_power.lib
             <File>
               <FileName>mcmgr.c</FileName>
               <FileType>1</FileType>
-              <FilePath>mcmgr/mcmgr.c</FilePath>
-            </File>
-            <File>
-              <FileName>mcmgr.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/mcmgr.h</FilePath>
-            </File>
-            <File>
-              <FileName>mcmgr_internal_core_api.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/mcmgr_internal_core_api.h</FilePath>
+              <FilePath>..\common\mcmgr\mcmgr.c</FilePath>
             </File>
             <File>
               <FileName>mcmgr_internal_core_api_lpc54114.c</FileName>
               <FileType>1</FileType>
-              <FilePath>mcmgr/mcmgr_internal_core_api_lpc54114.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>root</GroupName>
-          <Files>
-            <File>
-              <FileName>readme.txt</FileName>
-              <FileType>5</FileType>
-              <FilePath>readme.txt</FilePath>
+              <FilePath>..\common\mcmgr\mcmgr_internal_core_api_lpc54114.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -745,12 +513,7 @@ drivers/keil_lib_power.lib
             <File>
               <FileName>fsl_debug_console.c</FileName>
               <FileType>1</FileType>
-              <FilePath>utilities/fsl_debug_console.c</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_debug_console.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>utilities/fsl_debug_console.h</FilePath>
+              <FilePath>..\common\utilities\fsl_debug_console.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1150,32 +913,17 @@ drivers/keil_lib_power.lib
             <File>
               <FileName>board.c</FileName>
               <FileType>1</FileType>
-              <FilePath>board/board.c</FilePath>
-            </File>
-            <File>
-              <FileName>board.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>board/board.h</FilePath>
+              <FilePath>..\common\board\board.c</FilePath>
             </File>
             <File>
               <FileName>clock_config.c</FileName>
               <FileType>1</FileType>
-              <FilePath>board/clock_config.c</FilePath>
-            </File>
-            <File>
-              <FileName>clock_config.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>board/clock_config.h</FilePath>
+              <FilePath>..\common\board\clock_config.c</FilePath>
             </File>
             <File>
               <FileName>pin_mux.c</FileName>
               <FileType>1</FileType>
-              <FilePath>board/pin_mux.c</FilePath>
-            </File>
-            <File>
-              <FileName>pin_mux.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>board/pin_mux.h</FilePath>
+              <FilePath>..\common\board\pin_mux.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1183,74 +931,9 @@ drivers/keil_lib_power.lib
           <GroupName>CMSIS</GroupName>
           <Files>
             <File>
-              <FileName>arm_common_tables.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/arm_common_tables.h</FilePath>
-            </File>
-            <File>
-              <FileName>arm_const_structs.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/arm_const_structs.h</FilePath>
-            </File>
-            <File>
-              <FileName>arm_math.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/arm_math.h</FilePath>
-            </File>
-            <File>
-              <FileName>cmsis_armcc_V6.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/cmsis_armcc_V6.h</FilePath>
-            </File>
-            <File>
-              <FileName>core_cm0plus.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/core_cm0plus.h</FilePath>
-            </File>
-            <File>
-              <FileName>core_cm4.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/core_cm4.h</FilePath>
-            </File>
-            <File>
-              <FileName>core_cmFunc.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/core_cmFunc.h</FilePath>
-            </File>
-            <File>
-              <FileName>core_cmInstr.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/core_cmInstr.h</FilePath>
-            </File>
-            <File>
-              <FileName>core_cmSimd.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/core_cmSimd.h</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_device_registers.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/fsl_device_registers.h</FilePath>
-            </File>
-            <File>
-              <FileName>LPC54114_cm4.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/LPC54114_cm4.h</FilePath>
-            </File>
-            <File>
-              <FileName>LPC54114_cm4_features.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/LPC54114_cm4_features.h</FilePath>
-            </File>
-            <File>
               <FileName>system_LPC54114_cm4.c</FileName>
               <FileType>1</FileType>
-              <FilePath>CMSIS/system_LPC54114_cm4.c</FilePath>
-            </File>
-            <File>
-              <FileName>system_LPC54114_cm4.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>CMSIS/system_LPC54114_cm4.h</FilePath>
+              <FilePath>..\common\CMSIS\system_LPC54114_cm4.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1258,9 +941,9 @@ drivers/keil_lib_power.lib
           <GroupName>doc</GroupName>
           <Files>
             <File>
-              <FileName>readme.txt</FileName>
+              <FileName>README.md</FileName>
               <FileType>5</FileType>
-              <FilePath>doc/readme.txt</FilePath>
+              <FilePath>..\README.md</FilePath>
             </File>
           </Files>
         </Group>
@@ -1270,172 +953,42 @@ drivers/keil_lib_power.lib
             <File>
               <FileName>fsl_clock.c</FileName>
               <FileType>1</FileType>
-              <FilePath>drivers/fsl_clock.c</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_clock.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_clock.h</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_common.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>drivers/fsl_common.c</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_common.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_common.h</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_flexcomm.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>drivers/fsl_flexcomm.c</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_flexcomm.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_flexcomm.h</FilePath>
+              <FilePath>..\common\drivers\fsl_clock.c</FilePath>
             </File>
             <File>
               <FileName>fsl_gpio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>drivers/fsl_gpio.c</FilePath>
+              <FilePath>..\common\drivers\fsl_gpio.c</FilePath>
             </File>
             <File>
-              <FileName>fsl_gpio.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_gpio.h</FilePath>
+              <FileName>fsl_common.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\drivers\fsl_common.c</FilePath>
             </File>
             <File>
-              <FileName>fsl_iocon.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_iocon.h</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_mailbox.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_mailbox.h</FilePath>
+              <FileName>fsl_flexcomm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\common\drivers\fsl_flexcomm.c</FilePath>
             </File>
             <File>
               <FileName>fsl_power.c</FileName>
               <FileType>1</FileType>
-              <FilePath>drivers/fsl_power.c</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_power.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_power.h</FilePath>
+              <FilePath>..\common\drivers\fsl_power.c</FilePath>
             </File>
             <File>
               <FileName>fsl_reset.c</FileName>
               <FileType>1</FileType>
-              <FilePath>drivers/fsl_reset.c</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_reset.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_reset.h</FilePath>
+              <FilePath>..\common\drivers\fsl_reset.c</FilePath>
             </File>
             <File>
               <FileName>fsl_usart.c</FileName>
               <FileType>1</FileType>
-              <FilePath>drivers/fsl_usart.c</FilePath>
+              <FilePath>..\common\drivers\fsl_usart.c</FilePath>
             </File>
             <File>
-              <FileName>fsl_usart.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>drivers/fsl_usart.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>mcmgr/doc</GroupName>
-          <Files>
-            <File>
-              <FileName>dir_68267d1309a1af8e8297ef4c3efbcdba.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/dir_68267d1309a1af8e8297ef4c3efbcdba.html</FilePath>
-            </File>
-            <File>
-              <FileName>group__mcmgr.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/group__mcmgr.html</FilePath>
-            </File>
-            <File>
-              <FileName>index.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/index.html</FilePath>
-            </File>
-            <File>
-              <FileName>mcmgr_8h_source.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/mcmgr_8h_source.html</FilePath>
-            </File>
-            <File>
-              <FileName>modules.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/modules.html</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>mcmgr/doc/search</GroupName>
-          <Files>
-            <File>
-              <FileName>all_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/all_0.html</FilePath>
-            </File>
-            <File>
-              <FileName>all_1.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/all_1.html</FilePath>
-            </File>
-            <File>
-              <FileName>all_2.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/all_2.html</FilePath>
-            </File>
-            <File>
-              <FileName>enums_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/enums_0.html</FilePath>
-            </File>
-            <File>
-              <FileName>enums_1.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/enums_1.html</FilePath>
-            </File>
-            <File>
-              <FileName>enumvalues_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/enumvalues_0.html</FilePath>
-            </File>
-            <File>
-              <FileName>functions_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/functions_0.html</FilePath>
-            </File>
-            <File>
-              <FileName>groups_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/groups_0.html</FilePath>
-            </File>
-            <File>
-              <FileName>nomatches.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/nomatches.html</FilePath>
-            </File>
-            <File>
-              <FileName>pages_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/pages_0.html</FilePath>
-            </File>
-            <File>
-              <FileName>typedefs_0.html</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/doc/search/typedefs_0.html</FilePath>
+              <FileName>..\..\LPC54114-Board\common\drivers\keil_lib_power.lib</FileName>
+              <FileType>4</FileType>
+              <FilePath>$TC_ROOT$\..\..\LPC54114-Board\common\drivers\keil_lib_power.lib</FilePath>
             </File>
           </Files>
         </Group>
@@ -1445,32 +998,12 @@ drivers/keil_lib_power.lib
             <File>
               <FileName>mcmgr.c</FileName>
               <FileType>1</FileType>
-              <FilePath>mcmgr/mcmgr.c</FilePath>
-            </File>
-            <File>
-              <FileName>mcmgr.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/mcmgr.h</FilePath>
-            </File>
-            <File>
-              <FileName>mcmgr_internal_core_api.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>mcmgr/mcmgr_internal_core_api.h</FilePath>
+              <FilePath>..\common\mcmgr\mcmgr.c</FilePath>
             </File>
             <File>
               <FileName>mcmgr_internal_core_api_lpc54114.c</FileName>
               <FileType>1</FileType>
-              <FilePath>mcmgr/mcmgr_internal_core_api_lpc54114.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>root</GroupName>
-          <Files>
-            <File>
-              <FileName>readme.txt</FileName>
-              <FileType>5</FileType>
-              <FilePath>readme.txt</FilePath>
+              <FilePath>..\common\mcmgr\mcmgr_internal_core_api_lpc54114.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1505,12 +1038,7 @@ drivers/keil_lib_power.lib
             <File>
               <FileName>fsl_debug_console.c</FileName>
               <FileType>1</FileType>
-              <FilePath>utilities/fsl_debug_console.c</FilePath>
-            </File>
-            <File>
-              <FileName>fsl_debug_console.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>utilities/fsl_debug_console.h</FilePath>
+              <FilePath>..\common\utilities\fsl_debug_console.c</FilePath>
             </File>
           </Files>
         </Group>

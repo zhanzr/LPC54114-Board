@@ -54,16 +54,11 @@ extern unsigned char core1_image_start[];
  * Prototypes
  ******************************************************************************/
 
-#ifdef CORE1_IMAGE_COPY_TO_RAM
-uint32_t get_core1_image_size(void);
-#endif
 void delay(void);
 
 /*******************************************************************************
  * Code
  ******************************************************************************/
-
-#ifdef CORE1_IMAGE_COPY_TO_RAM
 uint32_t get_core1_image_size()
 {
     uint32_t core1_image_size;
@@ -75,7 +70,19 @@ uint32_t get_core1_image_size()
 #endif
     return core1_image_size;
 }
-#endif
+
+void copy_core1_image_to_ram(void) {
+    /* Calculate size of the image  - not required on LPCExpresso. LPCExpresso copies image to RAM during startup
+     * automatically */
+    uint32_t core1_image_size;
+    core1_image_size = get_core1_image_size();
+    PRINTF("Copy Secondary core image to address: 0x%x, size: %d\n", CORE1_BOOT_ADDRESS, core1_image_size);
+
+    /* Copy Secondary core application from FLASH to RAM. Primary core code is executed from FLASH, Secondary from RAM
+     * for maximal effectivity.*/
+    memcpy(CORE1_BOOT_ADDRESS, (void *)CORE1_IMAGE_START, core1_image_size);
+}
+
 /*!
  * @brief Main function
  */
@@ -96,17 +103,7 @@ int main(void)
     GPIO_PinInit(BOARD_SW1_GPIO, BOARD_SW1_GPIO_PORT, BOARD_SW1_GPIO_PIN, &sw_config);
     GPIO_PinInit(BOARD_SW2_GPIO, BOARD_SW2_GPIO_PORT, BOARD_SW2_GPIO_PIN, &sw_config);
 
-#ifdef CORE1_IMAGE_COPY_TO_RAM
-    /* Calculate size of the image  - not required on LPCExpresso. LPCExpresso copies image to RAM during startup
-     * automatically */
-    uint32_t core1_image_size;
-    core1_image_size = get_core1_image_size();
-    PRINTF("Copy Secondary core image to address: 0x%x, size: %d\n", CORE1_BOOT_ADDRESS, core1_image_size);
-
-    /* Copy Secondary core application from FLASH to RAM. Primary core code is executed from FLASH, Secondary from RAM
-     * for maximal effectivity.*/
-    memcpy(CORE1_BOOT_ADDRESS, (void *)CORE1_IMAGE_START, core1_image_size);
-#endif
+		copy_core1_image_to_ram();
 
     /* Initialize MCMGR before calling its API */
     MCMGR_Init();
