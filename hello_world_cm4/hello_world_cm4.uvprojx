@@ -754,6 +754,16 @@ drivers/keil_lib_power.lib
             </File>
           </Files>
         </Group>
+        <Group>
+          <GroupName>scatter</GroupName>
+          <Files>
+            <File>
+              <FileName>LPC54114J256_cm4.sct</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\scatter\LPC54114J256_cm4.sct</FilePath>
+            </File>
+          </Files>
+        </Group>
       </Groups>
     </Target>
     <Target>
@@ -1501,6 +1511,16 @@ drivers/keil_lib_power.lib
               <FileName>fsl_debug_console.h</FileName>
               <FileType>5</FileType>
               <FilePath>utilities/fsl_debug_console.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>scatter</GroupName>
+          <Files>
+            <File>
+              <FileName>LPC54114J256_cm4.sct</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\scatter\LPC54114J256_cm4.sct</FilePath>
             </File>
           </Files>
         </Group>
